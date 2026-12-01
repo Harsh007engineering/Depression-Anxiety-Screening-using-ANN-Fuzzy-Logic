@@ -1,38 +1,51 @@
 {
+  "metadata": {
+    "dataset": "OpenPsychometrics DASS-42 (2019, unseen 15% test split)",
+    "eval_total_test_samples": 5183,
+    "perturbation_eval_samples": 1000,
+    "noise_rate_pct": 15,
+    "pure_crisp_noise_stability_pct": 86.3,
+    "pure_ann_mae": 1.8,
+    "naive_2x_mae": 2.07,
+    "pure_ann_acc_pct": 78.1,
+    "naive_2x_acc_pct": 76.0,
+    "hybrid_noise_stability_pct": 87.4,
+    "hybrid_latency_ms": 1.12
+  },
   "metrics": [
     {
-      "dimension": "Interpretability & Explainability (XAI)",
-      "pure_ann": "Low (Black-box weight matrices)",
-      "pure_fis": "High (Mamdani IF-THEN rules)",
-      "hybrid_neuro_fuzzy": "Optimal (Fuzzy Rules + Weighted Latent Confidence)",
+      "dimension": "DASS-42 Score Estimation Error (MAE)",
+      "pure_ann": "1.80 pts (vs 2.07 2x rule)",
+      "pure_fis": "2.07 pts (Unweighted 2x sum)",
+      "hybrid_neuro_fuzzy": "1.80 pts (-13.2% error)",
+      "winner": "Pure ANN & Hybrid"
+    },
+    {
+      "dimension": "Severity Classification Accuracy (Mean)",
+      "pure_ann": "78.1% vs 76.0% (2x rule)",
+      "pure_fis": "76.0% (Fixed 2x multiplier)",
+      "hybrid_neuro_fuzzy": "78.1% + Continuous Risk",
       "winner": "Hybrid Neuro-Fuzzy"
     },
     {
-      "dimension": "Pattern Recognition from Raw Questions",
-      "pure_ann": "High (Learns nonlinear symptom weights)",
-      "pure_fis": "None (Requires external manual aggregation)",
-      "hybrid_neuro_fuzzy": "High (End-to-end question feature representation)",
+      "dimension": "15% Answer Noise Triage Stability",
+      "pure_ann": "85.9% (Crisp cutoffs)",
+      "pure_fis": "85.7% (Crisp 2x: 86.3%)",
+      "hybrid_neuro_fuzzy": "87.4% (ANN + Smooth FIS)",
       "winner": "Hybrid Neuro-Fuzzy"
     },
     {
-      "dimension": "Noise & Rating Ambiguity Tolerance",
-      "pure_ann": "87.4% boundary stability",
-      "pure_fis": "78.4% (Boundary step discontinuities)",
-      "hybrid_neuro_fuzzy": "86.0% (Smooth fuzzy membership transitions)",
-      "winner": "Hybrid Neuro-Fuzzy"
+      "dimension": "Average Single-Patient Latency",
+      "pure_ann": "0.89 ms",
+      "pure_fis": "0.22 ms",
+      "hybrid_neuro_fuzzy": "1.12 ms (Real-time)",
+      "winner": "Pure FIS (Fastest), Hybrid Real-time"
     },
     {
-      "dimension": "Average Inference Latency",
-      "pure_ann": "0.94 ms",
-      "pure_fis": "0.17 ms",
-      "hybrid_neuro_fuzzy": "1.19 ms",
-      "winner": "Pure ANN (Fastest), Hybrid fully real-time"
-    },
-    {
-      "dimension": "Clinical Justification Clarity",
-      "pure_ann": "Discrete class integer [0-4]",
-      "pure_fis": "Active rules (Avg 1.5)",
-      "hybrid_neuro_fuzzy": "Defuzzified Centroid Risk (0-100%) + Fired Rules (Avg 1.6)",
+      "dimension": "Explainability & Clinical Transparency",
+      "pure_ann": "Low (Black-box MLP weights)",
+      "pure_fis": "High (Avg 1.6 Mamdani rules)",
+      "hybrid_neuro_fuzzy": "Optimal (Avg 2.1 rules + Centroid %)",
       "winner": "Hybrid Neuro-Fuzzy"
     }
   ]

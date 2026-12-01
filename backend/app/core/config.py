@@ -12,8 +12,10 @@ BACKEND_DIR = os.path.dirname(APP_DIR)
 PROJECT_ROOT = os.path.dirname(BACKEND_DIR)
 
 MODEL_WEIGHTS_PATH = os.path.join(APP_DIR, "models", "saved", "mental_health_ann.joblib")
+REAL_TEST_SAMPLES_PATH = os.path.join(APP_DIR, "models", "saved", "real_test_samples.json")
 FRONTEND_DIR = os.path.join(PROJECT_ROOT, "frontend")
 BENCHMARK_PATH = os.path.join(BACKEND_DIR, "training", "benchmark_results.json")
+TRAINING_SUMMARY_PATH = os.path.join(BACKEND_DIR, "training", "training_summary.json")
 
 if __name__ == "__main__":
     print("CORE_DIR:          ", CORE_DIR)

@@ -14,8 +14,8 @@ if SCRIPT_DIR not in sys.path:
 
 if __name__ == "__main__":
     print("=" * 65)
-    print("  NEURO-FUZZY MENTAL HEALTH SCREENING PLATFORM")
-    print("  Soft Computing University Course Project")
+    print("  NEUROFUZZY SCREEN — ANN & MAMDANI FIS CLINICAL PLATFORM")
+    print("  Trained on OpenPsychometrics DASS-42 Dataset (N = 34,551)")
     print("=" * 65)
     print("  * Web Dashboard:  http://localhost:8000")
     print("  * API Docs:       http://localhost:8000/docs")

@@ -1,17 +1,75 @@
 {
-  "Depression": {
-    "Accuracy": 0.9911111111111112,
-    "F1-Score": 0.991126374256543,
-    "MAE (Score Points)": 0.06093192264574747
+  "dataset": {
+    "source": "OpenPsychometrics DASS-42 Survey (2019)",
+    "raw_rows": 39775,
+    "cleaned_rows": 34551,
+    "train_rows": 24185,
+    "val_rows": 5183,
+    "test_rows": 5183
   },
-  "Anxiety": {
-    "Accuracy": 0.9888888888888889,
-    "F1-Score": 0.988989140795207,
-    "MAE (Score Points)": 0.07063150371330791
+  "overall": {
+    "mean_cutoff_accuracy": 0.7814,
+    "mean_r2": 0.9518,
+    "mean_mae": 1.7993
   },
-  "Stress": {
-    "Accuracy": 0.9733333333333334,
-    "F1-Score": 0.9733893319930503,
-    "MAE (Score Points)": 0.061875938541403136
+  "subscales": {
+    "Depression": {
+      "Accuracy": 0.8235,
+      "Weighted_F1": 0.8245,
+      "Macro_F1": 0.778,
+      "MAE": 1.6349,
+      "RMSE": 2.1454,
+      "R2": 0.9692,
+      "Classifier_Head_Accuracy": 0.826,
+      "Naive_2x_Baseline": {
+        "MAE": 1.6471,
+        "RMSE": 2.2229,
+        "Accuracy": 0.821,
+        "Weighted_F1": 0.8211
+      },
+      "MAE_Improvement_Pct": 0.74
+    },
+    "Anxiety": {
+      "Accuracy": 0.7631,
+      "Weighted_F1": 0.7652,
+      "Macro_F1": 0.6711,
+      "MAE": 1.8464,
+      "RMSE": 2.3959,
+      "R2": 0.9428,
+      "Classifier_Head_Accuracy": 0.775,
+      "Naive_2x_Baseline": {
+        "MAE": 2.2975,
+        "RMSE": 3.0352,
+        "Accuracy": 0.7305,
+        "Weighted_F1": 0.7253
+      },
+      "MAE_Improvement_Pct": 19.63
+    },
+    "Stress": {
+      "Accuracy": 0.7577,
+      "Weighted_F1": 0.7595,
+      "Macro_F1": 0.7348,
+      "MAE": 1.9166,
+      "RMSE": 2.4733,
+      "R2": 0.9434,
+      "Classifier_Head_Accuracy": 0.764,
+      "Naive_2x_Baseline": {
+        "MAE": 2.2715,
+        "RMSE": 2.9979,
+        "Accuracy": 0.7289,
+        "Weighted_F1": 0.723
+      },
+      "MAE_Improvement_Pct": 15.62
+    }
+  },
+  "metadata": {
+    "dataset_source": "OpenPsychometrics DASS-42 (VCL-validated)",
+    "raw_total_respondents": 39775,
+    "cleaned_respondents": 34551,
+    "train_samples": 24185,
+    "val_samples": 5183,
+    "test_samples": 5183,
+    "architecture": "21 -> 64 -> 32 (ReLU, StandardScaler, alpha=0.5)",
+    "trained_at_utc": "2026-12-01T21:00:06.688816+00:00"
   }
 }

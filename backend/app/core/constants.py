@@ -23,10 +23,43 @@ DASS21_QUESTIONS = [
     {"id": 16, "subscale": "Depression", "text": "I was unable to become enthusiastic about anything"},
     {"id": 17, "subscale": "Depression", "text": "I felt I wasn't worth much as a person"},
     {"id": 18, "subscale": "Stress", "text": "I felt that I was rather touchy"},
-    {"id": 19, "subscale": "Anxiety", "text": "I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase)"},
+    {"id": 19, "subscale": "Anxiety", "text": "I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase, heart missing a beat)"},
     {"id": 20, "subscale": "Anxiety", "text": "I felt scared without any good reason"},
     {"id": 21, "subscale": "Depression", "text": "I felt that life was meaningless"}
 ]
+
+# Official Lovibond & Lovibond (1995) mapping from DASS-21 order (Q1..Q21)
+# to corresponding DASS-42 item numbers (1-indexed: Q1A..Q42A in OpenPsychometrics).
+DASS21_TO_DASS42_ITEMS = [
+    22,  # Q1  (Stress):     I found it hard to wind down
+    2,   # Q2  (Anxiety):    I was aware of dryness of my mouth
+    3,   # Q3  (Depression): I couldn't seem to experience any positive feeling at all
+    4,   # Q4  (Anxiety):    I experienced breathing difficulty
+    42,  # Q5  (Depression): I found it difficult to work up the initiative to do things
+    6,   # Q6  (Stress):     I tended to over-react to situations
+    41,  # Q7  (Anxiety):    I experienced trembling (e.g. in the hands)
+    12,  # Q8  (Stress):     I felt that I was using a lot of nervous energy
+    40,  # Q9  (Anxiety):    I was worried about situations in which I might panic
+    10,  # Q10 (Depression): I felt that I had nothing to look forward to
+    39,  # Q11 (Stress):     I found myself getting agitated
+    8,   # Q12 (Stress):     I found it difficult to relax
+    26,  # Q13 (Depression): I felt down-hearted and blue
+    35,  # Q14 (Stress):     I was intolerant of anything that kept me from getting on
+    28,  # Q15 (Anxiety):    I felt I was close to panic
+    31,  # Q16 (Depression): I was unable to become enthusiastic about anything
+    17,  # Q17 (Depression): I felt I wasn't worth much as a person
+    18,  # Q18 (Stress):     I felt that I was rather touchy
+    25,  # Q19 (Anxiety):    I was aware of the action of my heart
+    20,  # Q20 (Anxiety):    I felt scared without any good reason
+    38,  # Q21 (Depression): I felt that life was meaningless
+]
+
+# Full 14-item subscale indices in DASS-42 (1-indexed item numbers)
+DASS42_SUBSCALE_ITEMS = {
+    "Depression": [3, 5, 10, 13, 16, 17, 21, 24, 26, 31, 34, 37, 38, 42],
+    "Anxiety": [2, 4, 7, 9, 15, 19, 20, 23, 25, 28, 30, 36, 40, 41],
+    "Stress": [1, 6, 8, 11, 12, 14, 18, 22, 27, 29, 32, 33, 35, 39],
+}
 
 SEVERITY_LEVELS = ["Normal", "Mild", "Moderate", "Severe", "Extremely Severe"]
 
@@ -53,3 +86,11 @@ CUTOFFS = {
         (34, 42, "Extremely Severe", 4),
     ]
 }
+
+def score_to_category(score: float, subscale: str):
+    """Maps continuous DASS score (0-42) to clinical category label and class index (0-4)."""
+    rounded = int(round(score))
+    for low, high, label, cid in CUTOFFS[subscale]:
+        if low <= rounded <= high:
+            return label, cid
+    return ("Normal", 0) if rounded < 0 else ("Extremely Severe", 4)

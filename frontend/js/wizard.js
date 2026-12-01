@@ -1,16 +1,24 @@
 /**
  * NeuroFuzzy Clinical Screening Platform - UI Controller
- * Dual Light/Dark Theme, Interactive SVG Gauge, Progress Tracker, Persona Engine
+ * Real OpenPsychometrics DASS-42 Unseen Test Profiles, Dynamic Benchmark, & Theme Engine
  */
 
-import { fetchQuestions, fetchPersonas, submitScreening, fetchFuzzyVisuals, fetchBenchmark } from './api.js';
+import {
+  fetchHealth,
+  fetchQuestions,
+  fetchPersonas,
+  fetchRandomPersona,
+  submitScreening,
+  fetchFuzzyVisuals,
+  fetchBenchmark
+} from './api.js';
 import { initRadarChart, updateRadarChart, initFuzzyCurvesChart, refreshChartsTheme } from './charts.js';
 
 let allQuestions = [];
 let responses = new Array(21).fill(0);
 let fuzzyVisualsData = null;
 let currentTab = 'all';
-let activePersonaId = null;
+let activePersonaData = null;
 let latestScores = { depression: 0, anxiety: 0, stress: 0 };
 
 document.addEventListener('DOMContentLoaded', async () => {
@@ -18,6 +26,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initRadarChart('radarCanvas');
 
   try {
+    // Load verified dataset metrics into navbar dynamically
+    fetchHealth().then(updateNavbarHealth).catch(() => {});
+
     allQuestions = await fetchQuestions();
     renderQuestions();
     updateProgress();
@@ -26,10 +37,16 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderPersonas(personas);
 
     fuzzyVisualsData = await fetchFuzzyVisuals();
-    initFuzzyCurvesChart('fuzzyCanvas', fuzzyVisualsData, 'depression');
 
-    // Run baseline initial screening
-    handleScreening();
+    // Initialize dashboard using first real baseline unseen test respondent
+    if (personas && personas.length > 0) {
+      applyRealProfile(personas[0]);
+      const firstBtn = document.querySelector('.persona-btn');
+      if (firstBtn) firstBtn.classList.add('active');
+    } else {
+      initFuzzyCurvesChart('fuzzyCanvas', fuzzyVisualsData, 'depression');
+      handleScreening();
+    }
   } catch (err) {
     console.error('Initialization error:', err);
   }
@@ -37,11 +54,23 @@ document.addEventListener('DOMContentLoaded', async () => {
   setupEventListeners();
 });
 
+function updateNavbarHealth(health) {
+  const pillText = document.getElementById('statusPillText');
+  if (!pillText || !health) return;
+  const cleaned = health.dataset?.cleaned_rows;
+  const mae = health.metrics?.mean_mae;
+  if (cleaned && mae !== undefined) {
+    pillText.textContent = `OpenPsychometrics (N=${cleaned.toLocaleString()}) • MAE ${mae.toFixed(2)} pts`;
+  } else {
+    pillText.textContent = 'OpenPsychometrics DASS-42 Active';
+  }
+}
+
 /* --------------------------------------------------------------------------
    Theme Engine (Light / Dark)
    -------------------------------------------------------------------------- */
 function initTheme() {
-  const savedTheme = localStorage.getItem('neurofuzzy-theme') || 
+  const savedTheme = localStorage.getItem('neurofuzzy-theme') ||
     (window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   applyTheme(savedTheme);
 
@@ -68,7 +97,6 @@ function applyTheme(theme) {
     moonIcon.style.display = 'none';
   }
 
-  // Refresh charts for new contrast
   refreshChartsTheme();
   if (fuzzyVisualsData) {
     const subscale = document.getElementById('fuzzySubscaleSelect').value;
@@ -80,12 +108,30 @@ function applyTheme(theme) {
    Event Listeners Setup
    -------------------------------------------------------------------------- */
 function setupEventListeners() {
-  // Environmental stress slider
+  // Optional stress sensitivity slider
   const slider = document.getElementById('stressSlider');
   const sliderVal = document.getElementById('stressSliderVal');
   slider.addEventListener('input', (e) => {
     sliderVal.textContent = parseFloat(e.target.value).toFixed(1);
   });
+
+  // Sample random real unseen case from held-out OpenPsychometrics pool
+  const randomBtn = document.getElementById('randomCaseBtn');
+  if (randomBtn) {
+    randomBtn.addEventListener('click', async () => {
+      randomBtn.disabled = true;
+      try {
+        const sample = await fetchRandomPersona();
+        document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+        applyRealProfile(sample);
+      } catch (e) {
+        console.error('Failed to load random case:', e);
+        alert(`Failed to load random test sample: ${e.message}`);
+      } finally {
+        randomBtn.disabled = false;
+      }
+    });
+  }
 
   // Run assessment button
   document.getElementById('analyzeBtn').addEventListener('click', () => {
@@ -169,9 +215,9 @@ function renderQuestions() {
       </div>
       <div class="likert-options">
         ${options.map(opt => `
-          <button type="button" 
-                  class="likert-btn ${responses[idx] === opt.val ? 'selected' : ''}" 
-                  data-idx="${idx}" 
+          <button type="button"
+                  class="likert-btn ${responses[idx] === opt.val ? 'selected' : ''}"
+                  data-idx="${idx}"
                   data-val="${opt.val}">
             <span>${opt.text}</span>
             <span class="val">(${opt.label})</span>
@@ -183,7 +229,6 @@ function renderQuestions() {
     container.appendChild(itemEl);
   });
 
-  // Attach button click listeners
   container.querySelectorAll('.likert-btn').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const target = e.currentTarget;
@@ -195,7 +240,6 @@ function renderQuestions() {
       parentGrid.querySelectorAll('.likert-btn').forEach(b => b.classList.remove('selected'));
       target.classList.add('selected');
 
-      // Clear persona highlight on custom edit
       clearActivePersona();
       updateProgress();
     });
@@ -213,7 +257,6 @@ function filterQuestions() {
 }
 
 function updateProgress() {
-  // Count how many questions have answers (in 0-3 range)
   const answeredCount = responses.filter(v => v !== undefined && v !== null).length;
   const pct = Math.round((answeredCount / 21) * 100);
   document.getElementById('progressCount').textContent = `${answeredCount} / 21 Answered (${pct}%)`;
@@ -221,7 +264,7 @@ function updateProgress() {
 }
 
 /* --------------------------------------------------------------------------
-   Clinical Personas
+   Real Dataset Profiles & Unseen Test Ground Truth Display
    -------------------------------------------------------------------------- */
 function renderPersonas(personas) {
   const grid = document.getElementById('personaGrid');
@@ -235,14 +278,14 @@ function renderPersonas(personas) {
   ];
 
   personas.forEach((p, idx) => {
-    const initials = p.name.split(' ')[0].substring(0, 2).toUpperCase();
+    const badgeLabel = `#${p.source_row_id || (idx + 1)}`;
     const btn = document.createElement('button');
     btn.className = 'persona-btn';
     btn.dataset.id = p.id;
 
     btn.innerHTML = `
-      <div class="persona-avatar" style="background: ${avatarColors[idx % avatarColors.length]}">
-        ${initials}
+      <div class="persona-avatar" style="background: ${avatarColors[idx % avatarColors.length]}; font-size: 0.72rem;">
+        ${badgeLabel}
       </div>
       <div class="persona-info">
         <strong>${p.name}</strong>
@@ -251,29 +294,62 @@ function renderPersonas(personas) {
     `;
 
     btn.addEventListener('click', () => {
-      responses = [...p.responses];
-      document.getElementById('stressSlider').value = p.contextual_stress;
-      document.getElementById('stressSliderVal').textContent = parseFloat(p.contextual_stress).toFixed(1);
-
-      activePersonaId = p.id;
       document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      renderQuestions();
-      filterQuestions();
-      updateProgress();
-
-      // Trigger real-time screening
-      handleScreening();
+      applyRealProfile(p);
     });
 
     grid.appendChild(btn);
   });
 }
 
+function applyRealProfile(profile) {
+  responses = [...profile.responses];
+  const stressVal = profile.contextual_stress ?? 0.0;
+  document.getElementById('stressSlider').value = stressVal;
+  document.getElementById('stressSliderVal').textContent = parseFloat(stressVal).toFixed(1);
+
+  activePersonaData = profile;
+  renderQuestions();
+  filterQuestions();
+  updateProgress();
+  handleScreening();
+}
+
 function clearActivePersona() {
-  activePersonaId = null;
+  activePersonaData = null;
   document.querySelectorAll('.persona-btn').forEach(b => b.classList.remove('active'));
+  const gtBox = document.getElementById('groundTruthBox');
+  if (gtBox) gtBox.style.display = 'none';
+}
+
+function renderGroundTruthComparison(data) {
+  const gtBox = document.getElementById('groundTruthBox');
+  if (!gtBox) return;
+  if (!activePersonaData || !activePersonaData.ground_truth_dass42) {
+    gtBox.style.display = 'none';
+    return;
+  }
+
+  const gt = activePersonaData.ground_truth_dass42;
+  const ann = data.ann_projections;
+  const raw2x = data.dass21_raw_scores;
+
+  document.getElementById('gtMetaText').textContent =
+    `Participant #${activePersonaData.source_row_id} • Age ${activePersonaData.age} (${activePersonaData.country})`;
+
+  document.getElementById('gtComparisonText').innerHTML = `
+    <strong>True Full 42-Item Clinical Score:</strong>
+    Dep <strong>${gt.depression.score}</strong> (${gt.depression.label}) &bull;
+    Anx <strong>${gt.anxiety.score}</strong> (${gt.anxiety.label}) &bull;
+    Str <strong>${gt.stress.score}</strong> (${gt.stress.label})
+    <br>
+    <span style="color:var(--text-muted); font-size:0.75rem;">
+      Naive 2&times;21 baseline: ${raw2x.depression} / ${raw2x.anxiety} / ${raw2x.stress} &nbsp;|&nbsp;
+      ANN 21&rarr;42 estimate: ${ann.depression.score.toFixed(1)} / ${ann.anxiety.score.toFixed(1)} / ${ann.stress.score.toFixed(1)}
+    </span>
+  `;
+  gtBox.style.display = 'block';
 }
 
 /* --------------------------------------------------------------------------
@@ -291,7 +367,7 @@ async function handleScreening() {
   analyzeBtn.disabled = true;
 
   try {
-    const stressVal = document.getElementById('stressSlider').value;
+    const stressVal = parseFloat(document.getElementById('stressSlider').value || '0');
     const data = await submitScreening(responses, stressVal);
 
     // 1. Update SVG Circular Gauge
@@ -301,7 +377,6 @@ async function handleScreening() {
 
     document.getElementById('gaugeVal').textContent = `${risk.toFixed(1)}%`;
 
-    // SVG gauge circle calculation (Circumference ~ 440)
     const gaugeCircle = document.getElementById('gaugeCircle');
     const circumference = 440;
     const offset = circumference - (circumference * (risk / 100));
@@ -320,20 +395,33 @@ async function handleScreening() {
     updateSubscaleBox('anx', ann.anxiety);
     updateSubscaleBox('str', ann.stress);
 
+    // Show explicit note if optional manual stress sensitivity adjustment is > 0
+    const stressNote = document.getElementById('contextualStressNote');
+    const effStress = data.summary.effective_stress ?? ann.stress.score;
+    if (stressVal > 0 && stressNote) {
+      stressNote.textContent =
+        `Manual Contextual Sensitivity Active (+${(stressVal * 2).toFixed(1)}): FIS evaluated with effective Stress = ${effStress.toFixed(1)}/42 (ANN baseline: ${ann.stress.score.toFixed(1)}/42).`;
+      stressNote.style.display = 'block';
+    } else if (stressNote) {
+      stressNote.style.display = 'none';
+    }
+
+    // Show Ground Truth comparison if an unseen real dataset participant is active
+    renderGroundTruthComparison(data);
+
     latestScores = {
       depression: ann.depression.score,
       anxiety: ann.anxiety.score,
-      stress: ann.stress.score
+      stress: effStress
     };
 
-    // Refresh fuzzy curves with patient marker
     if (fuzzyVisualsData) {
       const subscale = document.getElementById('fuzzySubscaleSelect').value;
       initFuzzyCurvesChart('fuzzyCanvas', fuzzyVisualsData, subscale, latestScores[subscale]);
     }
 
-    // 3. Update Chart.js Radar Profile
-    updateRadarChart(ann.depression.score, ann.anxiety.score, ann.stress.score);
+    // 3. Update Chart.js Radar Profile (using effective stress so radar matches FIS inputs)
+    updateRadarChart(ann.depression.score, ann.anxiety.score, effStress);
 
     // 4. Update Explainable AI (XAI) Fired Rules Feed
     renderFiredRules(data.fuzzy_triage.top_fired_rules || []);
@@ -380,7 +468,7 @@ function renderFiredRules(rules) {
   if (rules.length === 0) {
     container.innerHTML = `
       <div style="font-size:0.82rem; color:var(--text-muted); padding:0.5rem 0;">
-        All indicators within normal baseline. No pathological triage rules activated.
+        All indicators within normal baseline. No elevated triage rules activated.
       </div>
     `;
     return;
@@ -427,12 +515,33 @@ function renderActionPlan(plan, color) {
 }
 
 /* --------------------------------------------------------------------------
-   Benchmark Modal Table
+   Benchmark Modal Table (Dynamically Populated from Real Metrics)
    -------------------------------------------------------------------------- */
 function renderBenchmarkTable(bdata) {
+  const descEl = document.getElementById('benchmarkModalDesc');
+  const summaryEl = document.getElementById('benchmarkModalSummary');
+  const meta = bdata.metadata || {};
+
+  if (descEl && meta.eval_total_test_samples) {
+    descEl.innerHTML = `
+      Empirical evaluation on <strong>${meta.eval_total_test_samples.toLocaleString()} unseen real respondents</strong> from the
+      <strong>${meta.dataset || 'OpenPsychometrics DASS-42'}</strong> dataset (${meta.perturbation_eval_samples?.toLocaleString() || '1,000'} samples tested under ${meta.noise_rate_pct || 15}% answer perturbation).
+    `;
+  }
+
+  if (summaryEl && meta.pure_ann_mae !== undefined) {
+    summaryEl.innerHTML = `
+      <strong style="color:var(--primary-light);">Empirical Findings:</strong>
+      Trained solely on 21 screening items to predict the full 42-item DASS clinical scores, the ANN reduces score estimation error from
+      <strong>${meta.naive_2x_mae} pts</strong> (standard 2&times; multiplier) to <strong>${meta.pure_ann_mae} pts MAE</strong>
+      and improves severity classification accuracy from <strong>${meta.naive_2x_acc_pct}%</strong> to <strong>${meta.pure_ann_acc_pct}%</strong>.
+      Pairing the ANN with our smooth Mamdani Fuzzy Engine achieves <strong>${meta.hybrid_noise_stability_pct}% stability</strong> under ${meta.noise_rate_pct}% answer noise in <strong>${meta.hybrid_latency_ms} ms</strong> per assessment with full IF-THEN rule explainability.
+    `;
+  }
+
   const tbody = document.getElementById('benchmarkTbody');
   tbody.innerHTML = '';
-  bdata.metrics.forEach(m => {
+  (bdata.metrics || []).forEach(m => {
     const tr = document.createElement('tr');
     tr.innerHTML = `
       <td><strong>${m.dimension}</strong></td>

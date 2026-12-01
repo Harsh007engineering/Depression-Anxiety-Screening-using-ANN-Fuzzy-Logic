@@ -1,143 +1,163 @@
 """
-DASS-21 Dataset Loader and Clinical Rubric Definition
+Real Psychometric Dataset Loader: OpenPsychometrics DASS-42 Survey Dataset
+Source: https://openpsychometrics.org/_rawdata/DASS_data_21.02.19.zip (N = 39,775 raw)
 Author: Soft Computing Project Team
 Focus: Depression & Anxiety Screening using ANN & Fuzzy Logic
 """
 
+import io
+import os
+import sys
+import zipfile
+import urllib.request
 import numpy as np
 import pandas as pd
-from typing import Dict, List, Tuple
+from typing import Dict, Tuple
 
-# Standard DASS-21 Question Inventory
-DASS21_QUESTIONS = [
-    {"id": 1, "subscale": "Stress", "text": "I found it hard to wind down"},
-    {"id": 2, "subscale": "Anxiety", "text": "I was aware of dryness of my mouth"},
-    {"id": 3, "subscale": "Depression", "text": "I couldn't seem to experience any positive feeling at all"},
-    {"id": 4, "subscale": "Anxiety", "text": "I experienced breathing difficulty (e.g. excessively rapid breathing, breathlessness in the absence of physical exertion)"},
-    {"id": 5, "subscale": "Depression", "text": "I found it difficult to work up the initiative to do things"},
-    {"id": 6, "subscale": "Stress", "text": "I tended to over-react to situations"},
-    {"id": 7, "subscale": "Anxiety", "text": "I experienced trembling (e.g. in the hands)"},
-    {"id": 8, "subscale": "Stress", "text": "I felt that I was using a lot of nervous energy"},
-    {"id": 9, "subscale": "Anxiety", "text": "I was worried about situations in which I might panic and make a fool of myself"},
-    {"id": 10, "subscale": "Depression", "text": "I felt that I had nothing to look forward to"},
-    {"id": 11, "subscale": "Stress", "text": "I found myself getting agitated"},
-    {"id": 12, "subscale": "Stress", "text": "I found it difficult to relax"},
-    {"id": 13, "subscale": "Depression", "text": "I felt down-hearted and blue"},
-    {"id": 14, "subscale": "Stress", "text": "I was intolerant of anything that kept me from getting on with what I was doing"},
-    {"id": 15, "subscale": "Anxiety", "text": "I felt I was close to panic"},
-    {"id": 16, "subscale": "Depression", "text": "I was unable to become enthusiastic about anything"},
-    {"id": 17, "subscale": "Depression", "text": "I felt I wasn't worth much as a person"},
-    {"id": 18, "subscale": "Stress", "text": "I felt that I was rather touchy"},
-    {"id": 19, "subscale": "Anxiety", "text": "I was aware of the action of my heart in the absence of physical exertion (e.g. sense of heart rate increase, heart missing a beat)"},
-    {"id": 20, "subscale": "Anxiety", "text": "I felt scared without any good reason"},
-    {"id": 21, "subscale": "Depression", "text": "I felt that life was meaningless"}
-]
+SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
+BACKEND_DIR = os.path.dirname(SCRIPT_DIR)
+if BACKEND_DIR not in sys.path:
+    sys.path.insert(0, BACKEND_DIR)
 
-# Clinical cutoff ranges (DASS-21 raw score * 2)
-SEVERITY_LEVELS = ["Normal", "Mild", "Moderate", "Severe", "Extremely Severe"]
+from app.core.constants import (
+    DASS21_QUESTIONS,
+    DASS21_TO_DASS42_ITEMS,
+    DASS42_SUBSCALE_ITEMS,
+    CUTOFFS,
+    score_to_category,
+)
 
-CUTOFFS = {
-    "Depression": [
-        (0, 9, "Normal", 0),
-        (10, 13, "Mild", 1),
-        (14, 20, "Moderate", 2),
-        (21, 27, "Severe", 3),
-        (28, 42, "Extremely Severe", 4),
-    ],
-    "Anxiety": [
-        (0, 7, "Normal", 0),
-        (8, 9, "Mild", 1),
-        (10, 14, "Moderate", 2),
-        (15, 19, "Severe", 3),
-        (20, 42, "Extremely Severe", 4),
-    ],
-    "Stress": [
-        (0, 14, "Normal", 0),
-        (15, 18, "Mild", 1),
-        (19, 25, "Moderate", 2),
-        (26, 33, "Severe", 3),
-        (34, 42, "Extremely Severe", 4),
-    ]
-}
+RAW_DATASET_URL = "https://openpsychometrics.org/_rawdata/DASS_data_21.02.19.zip"
+DATA_DIR = os.path.join(SCRIPT_DIR, "data")
+CLEAN_DATASET_PATH = os.path.join(DATA_DIR, "dass42_openpsychometrics_clean.csv.gz")
 
-DEPRESSION_INDICES = [i for i, q in enumerate(DASS21_QUESTIONS) if q["subscale"] == "Depression"]
-ANXIETY_INDICES = [i for i, q in enumerate(DASS21_QUESTIONS) if q["subscale"] == "Anxiety"]
-STRESS_INDICES = [i for i, q in enumerate(DASS21_QUESTIONS) if q["subscale"] == "Stress"]
 
-def score_to_category(score: float, subscale: str) -> Tuple[str, int]:
-    """Maps multiplied score (0-42) to clinical category name and class id (0-4)."""
-    for low, high, label, cid in CUTOFFS[subscale]:
-        if low <= score <= high:
-            return label, cid
-    return "Extremely Severe", 4
-
-def generate_clinically_calibrated_dataset(n_samples: int = 5000, random_state: int = 42) -> pd.DataFrame:
+def clean_raw_openpsychometrics_dataframe(raw_df: pd.DataFrame) -> Tuple[pd.DataFrame, Dict[str, int]]:
     """
-    Generates a realistic synthetic DASS-21 dataset mirroring empirical psychometric studies:
-    - Multidimensional latent traits (Depression, Anxiety, Stress) with realistic covariance (~0.6-0.7)
-    - Realistic Likert scale discretization [0, 3] via cumulative threshold mapping
-    - Ground truth continuous scores and clinical discrete categories
+    Applies documented OpenPsychometrics research validity & sanity filters:
+      1. Complete Likert ratings in [1, 4] across all 42 DASS items
+      2. Validity check: VCL6 == 0, VCL9 == 0, VCL12 == 0 (failed fake non-word traps)
+      3. Minimum completion time: testelapse >= 30 seconds (removes speeders/bots)
+      4. Valid respondent age in [13, 100]
+    Rescales 1..4 survey values to canonical 0..3 DASS scoring.
     """
-    np.random.seed(random_state)
-    
-    # Latent mean and covariance matrix modeling clinical co-morbidity
-    mean = [0.0, 0.0, 0.0]
-    cov = [
-        [1.0, 0.65, 0.60],  # Depression
-        [0.65, 1.0, 0.70],  # Anxiety
-        [0.60, 0.70, 1.0]   # Stress
-    ]
-    
-    latent = np.random.multivariate_normal(mean, cov, size=n_samples)
-    
-    # Generate question responses for 21 items
-    data = {}
-    for i, q in enumerate(DASS21_QUESTIONS):
-        sub = q["subscale"]
-        latent_idx = 0 if sub == "Depression" else (1 if sub == "Anxiety" else 2)
-        
-        # Add item-specific difficulty and noise
-        item_signal = latent[:, latent_idx] + np.random.normal(0, 0.55, size=n_samples)
-        
-        # Discretize into 0, 1, 2, 3 using realistic thresholds
-        thresholds = [-0.4, 0.4, 1.2]
-        responses = np.zeros(n_samples, dtype=int)
-        responses[item_signal > thresholds[0]] = 1
-        responses[item_signal > thresholds[1]] = 2
-        responses[item_signal > thresholds[2]] = 3
-        
-        data[f"Q{q['id']}"] = responses
+    stats = {"raw_rows": int(len(raw_df))}
+    q42_cols = [f"Q{i}A" for i in range(1, 43)]
 
-    df = pd.DataFrame(data)
-    
-    # Calculate raw subscale sums and multiplied scores
-    dep_cols = [f"Q{q['id']}" for q in DASS21_QUESTIONS if q["subscale"] == "Depression"]
-    anx_cols = [f"Q{q['id']}" for q in DASS21_QUESTIONS if q["subscale"] == "Anxiety"]
-    str_cols = [f"Q{q['id']}" for q in DASS21_QUESTIONS if q["subscale"] == "Stress"]
-    
-    df["dep_raw"] = df[dep_cols].sum(axis=1)
-    df["anx_raw"] = df[anx_cols].sum(axis=1)
-    df["str_raw"] = df[str_cols].sum(axis=1)
-    
-    # Standard DASS-21 to DASS-42 multiplied scale (* 2)
-    df["dep_score"] = df["dep_raw"] * 2
-    df["anx_score"] = df["anx_raw"] * 2
-    df["str_score"] = df["str_raw"] * 2
-    
-    # Categorical and numerical class targets
-    df["dep_class"] = df["dep_score"].apply(lambda s: score_to_category(s, "Depression")[1])
-    df["anx_class"] = df["anx_score"].apply(lambda s: score_to_category(s, "Anxiety")[1])
-    df["str_class"] = df["str_score"].apply(lambda s: score_to_category(s, "Stress")[1])
-    
-    df["dep_label"] = df["dep_score"].apply(lambda s: score_to_category(s, "Depression")[0])
-    df["anx_label"] = df["anx_score"].apply(lambda s: score_to_category(s, "Anxiety")[0])
-    df["str_label"] = df["str_score"].apply(lambda s: score_to_category(s, "Stress")[0])
-    
+    valid_likert = raw_df[q42_cols].isin([1, 2, 3, 4]).all(axis=1)
+    valid_vcl = (raw_df["VCL6"] == 0) & (raw_df["VCL9"] == 0) & (raw_df["VCL12"] == 0)
+    valid_time = raw_df["testelapse"] >= 30
+    valid_age = raw_df["age"].between(13, 100)
+
+    stats["failed_likert"] = int((~valid_likert).sum())
+    stats["failed_vcl_trap"] = int((~valid_vcl).sum())
+    stats["failed_speed_check"] = int((~valid_time).sum())
+    stats["failed_age_bounds"] = int((~valid_age).sum())
+
+    mask = valid_likert & valid_vcl & valid_time & valid_age
+    clean_df = raw_df.loc[mask].copy().reset_index(drop=False)
+    clean_df.rename(columns={"index": "source_row_id"}, inplace=True)
+
+    # Rescale 1..4 -> 0..3 matching clinical DASS scoring manual
+    for col in q42_cols:
+        clean_df[col] = clean_df[col].astype(np.int8) - 1
+
+    keep_cols = ["source_row_id"] + q42_cols + ["age", "gender", "country"]
+    clean_df = clean_df[keep_cols]
+    stats["clean_rows"] = int(len(clean_df))
+    return clean_df, stats
+
+
+def build_clean_dataset_from_raw_csv(raw_csv_path: str, output_gz_path: str = CLEAN_DATASET_PATH) -> Dict[str, int]:
+    """Reads an extracted OpenPsychometrics TSV data.csv file and writes cleaned gzip CSV."""
+    os.makedirs(os.path.dirname(output_gz_path), exist_ok=True)
+    raw_df = pd.read_csv(raw_csv_path, sep="\t")
+    clean_df, stats = clean_raw_openpsychometrics_dataframe(raw_df)
+    clean_df.to_csv(output_gz_path, index=False, compression="gzip")
+    return stats
+
+
+def download_and_prepare_dataset(output_gz_path: str = CLEAN_DATASET_PATH) -> Dict[str, int]:
+    """Downloads OpenPsychometrics DASS-42 archive and prepares cleaned dataset."""
+    os.makedirs(os.path.dirname(output_gz_path), exist_ok=True)
+    req = urllib.request.Request(RAW_DATASET_URL, headers={"User-Agent": "Mozilla/5.0"})
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        zip_bytes = resp.read()
+
+    with zipfile.ZipFile(io.BytesIO(zip_bytes)) as zf:
+        csv_name = next((n for n in zf.namelist() if n.endswith("data.csv")), None)
+        if not csv_name:
+            raise FileNotFoundError("data.csv not found inside downloaded OpenPsychometrics archive.")
+        with zf.open(csv_name) as f:
+            raw_df = pd.read_csv(f, sep="\t")
+
+    clean_df, stats = clean_raw_openpsychometrics_dataframe(raw_df)
+    clean_df.to_csv(output_gz_path, index=False, compression="gzip")
+    return stats
+
+
+def load_real_dass_dataset(dataset_path: str = CLEAN_DATASET_PATH) -> pd.DataFrame:
+    """
+    Loads the real cleaned OpenPsychometrics DASS-42 dataset and extracts:
+      - X features: Q1..Q21 (canonical DASS-21 item order via Lovibond 1995 correspondence)
+      - Full DASS-42 targets: dep_score, anx_score, str_score (0-42 across all 14 items/subscale)
+      - Clinical class targets: dep_class, anx_class, str_class (0-4) and labels
+      - DASS-21 naive baseline scores: dep21_naive, anx21_naive, str21_naive (7-item sum * 2)
+    """
+    if not os.path.exists(dataset_path):
+        print(f"Dataset not found locally at {dataset_path}. Downloading from OpenPsychometrics...")
+        download_and_prepare_dataset(dataset_path)
+
+    df_raw = pd.read_csv(dataset_path, compression="gzip")
+    df = pd.DataFrame()
+    df["source_row_id"] = df_raw["source_row_id"].astype(int)
+    df["age"] = df_raw["age"].astype(int)
+    df["gender"] = df_raw["gender"]
+    df["country"] = df_raw["country"].fillna("UNK")
+
+    # Map canonical DASS-21 items Q1..Q21 from the corresponding DASS-42 columns
+    for d21_idx, d42_num in enumerate(DASS21_TO_DASS42_ITEMS, start=1):
+        df[f"Q{d21_idx}"] = df_raw[f"Q{d42_num}A"].astype(int)
+
+    # Full 42-item DASS ground-truth subscale totals (14 items each, range 0..42)
+    dep42_cols = [f"Q{i}A" for i in DASS42_SUBSCALE_ITEMS["Depression"]]
+    anx42_cols = [f"Q{i}A" for i in DASS42_SUBSCALE_ITEMS["Anxiety"]]
+    str42_cols = [f"Q{i}A" for i in DASS42_SUBSCALE_ITEMS["Stress"]]
+
+    df["dep_score"] = df_raw[dep42_cols].sum(axis=1).astype(int)
+    df["anx_score"] = df_raw[anx42_cols].sum(axis=1).astype(int)
+    df["str_score"] = df_raw[str42_cols].sum(axis=1).astype(int)
+
+    # Standard DASS-21 naive 2x baseline using ONLY the 21 input items
+    dep21_cols = [f"Q{q['id']}" for q in DASS21_QUESTIONS if q["subscale"] == "Depression"]
+    anx21_cols = [f"Q{q['id']}" for q in DASS21_QUESTIONS if q["subscale"] == "Anxiety"]
+    str21_cols = [f"Q{q['id']}" for q in DASS21_QUESTIONS if q["subscale"] == "Stress"]
+
+    df["dep_raw21"] = df[dep21_cols].sum(axis=1).astype(int)
+    df["anx_raw21"] = df[anx21_cols].sum(axis=1).astype(int)
+    df["str_raw21"] = df[str21_cols].sum(axis=1).astype(int)
+
+    df["dep_naive2x"] = df["dep_raw21"] * 2
+    df["anx_naive2x"] = df["anx_raw21"] * 2
+    df["str_naive2x"] = df["str_raw21"] * 2
+
+    # Ground-truth DASS-42 severity classes and labels
+    for key, sub_name in [("dep", "Depression"), ("anx", "Anxiety"), ("str", "Stress")]:
+        classes = []
+        labels = []
+        for s in df[f"{key}_score"].values:
+            lbl, cid = score_to_category(s, sub_name)
+            labels.append(lbl)
+            classes.append(cid)
+        df[f"{key}_class"] = classes
+        df[f"{key}_label"] = labels
+
     return df
 
+
 if __name__ == "__main__":
-    df = generate_clinically_calibrated_dataset(500)
-    print("Dataset generated successfully:")
-    print(df.head())
-    print("Depression distribution:\n", df["dep_label"].value_counts())
-    print("Anxiety distribution:\n", df["anx_label"].value_counts())
+    df = load_real_dass_dataset()
+    print(f"Loaded REAL OpenPsychometrics dataset: {len(df):,} respondents")
+    print("Depression ground-truth distribution:\n", df["dep_label"].value_counts())
+    print("Anxiety ground-truth distribution:\n", df["anx_label"].value_counts())
+    print("Stress ground-truth distribution:\n", df["str_label"].value_counts())

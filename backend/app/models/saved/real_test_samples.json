@@ -1,0 +1,9391 @@
+{
+  "dataset_source": "OpenPsychometrics DASS-42 (2019, held-out unseen 15% test split)",
+  "featured_profiles": [
+    {
+      "id": "real_baseline",
+      "source_row_id": 15898,
+      "name": "Healthy Baseline (Real Case)",
+      "subtitle": "Actual test-set participant within normal baseline across all subscales (True 42-item score \u2014 Dep: 1, Anx: 0, Str: 0)",
+      "age": 30,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 0,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "real_moderate_anxiety",
+      "source_row_id": 34365,
+      "name": "Moderate Anxiety & Strain (Real Case)",
+      "subtitle": "Actual test-set participant with elevated autonomic anxiety & moderate stress (True 42-item score \u2014 Dep: 11, Anx: 14, Str: 19)",
+      "age": 30,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        0,
+        0,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 19,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "real_severe_depression",
+      "source_row_id": 37875,
+      "name": "Severe Depression Profile (Real Case)",
+      "subtitle": "Actual test-set participant with high depressive severity & low-moderate anxiety (True 42-item score \u2014 Dep: 25, Anx: 12, Str: 23)",
+      "age": 23,
+      "country": "BN",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        2,
+        0,
+        2,
+        2,
+        0,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        0,
+        2,
+        1,
+        3,
+        2,
+        2,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 23,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "real_acute_crisis",
+      "source_row_id": 31248,
+      "name": "Acute Multi-Domain Distress (Real Case)",
+      "subtitle": "Actual test-set participant in severe-to-extreme distress across all 3 scales (True 42-item score \u2014 Dep: 36, Anx: 35, Str: 40)",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 36,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 35,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 40,
+          "label": "Extremely Severe"
+        }
+      }
+    }
+  ],
+  "random_test_pool": [
+    {
+      "id": "op_6466",
+      "source_row_id": 6466,
+      "name": "Participant #6466",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 2, Anx 5, Str 6",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        2,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_21632",
+      "source_row_id": 21632,
+      "name": "Participant #21632",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 6, Anx 0, Str 3",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_12673",
+      "source_row_id": 12673,
+      "name": "Participant #12673",
+      "subtitle": "Real unseen test case (Age 26, MY) \u2014 True DASS-42: Dep 7, Anx 1, Str 6",
+      "age": 26,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_978",
+      "source_row_id": 978,
+      "name": "Participant #978",
+      "subtitle": "Real unseen test case (Age 22, IN) \u2014 True DASS-42: Dep 3, Anx 4, Str 3",
+      "age": 22,
+      "country": "IN",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30032",
+      "source_row_id": 30032,
+      "name": "Participant #30032",
+      "subtitle": "Real unseen test case (Age 29, MY) \u2014 True DASS-42: Dep 2, Anx 2, Str 8",
+      "age": 29,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_22770",
+      "source_row_id": 22770,
+      "name": "Participant #22770",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 5, Anx 1, Str 2",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 2,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_27203",
+      "source_row_id": 27203,
+      "name": "Participant #27203",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 6, Anx 1, Str 5",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 5,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19855",
+      "source_row_id": 19855,
+      "name": "Participant #19855",
+      "subtitle": "Real unseen test case (Age 20, IN) \u2014 True DASS-42: Dep 3, Anx 0, Str 3",
+      "age": 20,
+      "country": "IN",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_8296",
+      "source_row_id": 8296,
+      "name": "Participant #8296",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 3, Anx 4, Str 8",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_13087",
+      "source_row_id": 13087,
+      "name": "Participant #13087",
+      "subtitle": "Real unseen test case (Age 17, US) \u2014 True DASS-42: Dep 5, Anx 2, Str 14",
+      "age": 17,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_37768",
+      "source_row_id": 37768,
+      "name": "Participant #37768",
+      "subtitle": "Real unseen test case (Age 33, MY) \u2014 True DASS-42: Dep 7, Anx 7, Str 7",
+      "age": 33,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 7,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19071",
+      "source_row_id": 19071,
+      "name": "Participant #19071",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 7, Anx 7, Str 11",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_23760",
+      "source_row_id": 23760,
+      "name": "Participant #23760",
+      "subtitle": "Real unseen test case (Age 20, PH) \u2014 True DASS-42: Dep 8, Anx 4, Str 7",
+      "age": 20,
+      "country": "PH",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        0,
+        3,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 7,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_15969",
+      "source_row_id": 15969,
+      "name": "Participant #15969",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 3, Anx 6, Str 14",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_35376",
+      "source_row_id": 35376,
+      "name": "Participant #35376",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 3, Anx 6, Str 4",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 4,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_10966",
+      "source_row_id": 10966,
+      "name": "Participant #10966",
+      "subtitle": "Real unseen test case (Age 30, MY) \u2014 True DASS-42: Dep 9, Anx 6, Str 8",
+      "age": 30,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_29651",
+      "source_row_id": 29651,
+      "name": "Participant #29651",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 5, Anx 3, Str 6",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19615",
+      "source_row_id": 19615,
+      "name": "Participant #19615",
+      "subtitle": "Real unseen test case (Age 21, ID) \u2014 True DASS-42: Dep 4, Anx 7, Str 9",
+      "age": 21,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 9,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_28422",
+      "source_row_id": 28422,
+      "name": "Participant #28422",
+      "subtitle": "Real unseen test case (Age 20, US) \u2014 True DASS-42: Dep 1, Anx 6, Str 0",
+      "age": 20,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 0,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_12090",
+      "source_row_id": 12090,
+      "name": "Participant #12090",
+      "subtitle": "Real unseen test case (Age 60, US) \u2014 True DASS-42: Dep 1, Anx 4, Str 8",
+      "age": 60,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_5457",
+      "source_row_id": 5457,
+      "name": "Participant #5457",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 4, Anx 7, Str 10",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_3504",
+      "source_row_id": 3504,
+      "name": "Participant #3504",
+      "subtitle": "Real unseen test case (Age 22, US) \u2014 True DASS-42: Dep 1, Anx 2, Str 2",
+      "age": 22,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 2,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_5777",
+      "source_row_id": 5777,
+      "name": "Participant #5777",
+      "subtitle": "Real unseen test case (Age 23, ID) \u2014 True DASS-42: Dep 2, Anx 1, Str 2",
+      "age": 23,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 2,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_7216",
+      "source_row_id": 7216,
+      "name": "Participant #7216",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 5, Anx 6, Str 13",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_6069",
+      "source_row_id": 6069,
+      "name": "Participant #6069",
+      "subtitle": "Real unseen test case (Age 26, MY) \u2014 True DASS-42: Dep 2, Anx 0, Str 3",
+      "age": 26,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30103",
+      "source_row_id": 30103,
+      "name": "Participant #30103",
+      "subtitle": "Real unseen test case (Age 30, MY) \u2014 True DASS-42: Dep 2, Anx 4, Str 5",
+      "age": 30,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 5,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_1660",
+      "source_row_id": 1660,
+      "name": "Participant #1660",
+      "subtitle": "Real unseen test case (Age 27, PL) \u2014 True DASS-42: Dep 3, Anx 4, Str 9",
+      "age": 27,
+      "country": "PL",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 9,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_8440",
+      "source_row_id": 8440,
+      "name": "Participant #8440",
+      "subtitle": "Real unseen test case (Age 16, MY) \u2014 True DASS-42: Dep 8, Anx 4, Str 8",
+      "age": 16,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_37390",
+      "source_row_id": 37390,
+      "name": "Participant #37390",
+      "subtitle": "Real unseen test case (Age 31, MY) \u2014 True DASS-42: Dep 3, Anx 6, Str 6",
+      "age": 31,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_3944",
+      "source_row_id": 3944,
+      "name": "Participant #3944",
+      "subtitle": "Real unseen test case (Age 53, JP) \u2014 True DASS-42: Dep 5, Anx 3, Str 13",
+      "age": 53,
+      "country": "JP",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30704",
+      "source_row_id": 30704,
+      "name": "Participant #30704",
+      "subtitle": "Real unseen test case (Age 42, MY) \u2014 True DASS-42: Dep 3, Anx 0, Str 3",
+      "age": 42,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_6014",
+      "source_row_id": 6014,
+      "name": "Participant #6014",
+      "subtitle": "Real unseen test case (Age 18, MY) \u2014 True DASS-42: Dep 0, Anx 5, Str 6",
+      "age": 18,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_26125",
+      "source_row_id": 26125,
+      "name": "Participant #26125",
+      "subtitle": "Real unseen test case (Age 75, US) \u2014 True DASS-42: Dep 1, Anx 0, Str 0",
+      "age": 75,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 0,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_20750",
+      "source_row_id": 20750,
+      "name": "Participant #20750",
+      "subtitle": "Real unseen test case (Age 28, MY) \u2014 True DASS-42: Dep 4, Anx 0, Str 1",
+      "age": 28,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 1,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19377",
+      "source_row_id": 19377,
+      "name": "Participant #19377",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 3, Anx 2, Str 3",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30215",
+      "source_row_id": 30215,
+      "name": "Participant #30215",
+      "subtitle": "Real unseen test case (Age 31, MY) \u2014 True DASS-42: Dep 0, Anx 3, Str 2",
+      "age": 31,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 2,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19850",
+      "source_row_id": 19850,
+      "name": "Participant #19850",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 4, Anx 3, Str 8",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30903",
+      "source_row_id": 30903,
+      "name": "Participant #30903",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 1, Anx 1, Str 1",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 1,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_39183",
+      "source_row_id": 39183,
+      "name": "Participant #39183",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 2, Anx 3, Str 6",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_642",
+      "source_row_id": 642,
+      "name": "Participant #642",
+      "subtitle": "Real unseen test case (Age 22, US) \u2014 True DASS-42: Dep 7, Anx 1, Str 11",
+      "age": 22,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 1,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_9187",
+      "source_row_id": 9187,
+      "name": "Participant #9187",
+      "subtitle": "Real unseen test case (Age 19, US) \u2014 True DASS-42: Dep 12, Anx 6, Str 10",
+      "age": 19,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 12,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_9373",
+      "source_row_id": 9373,
+      "name": "Participant #9373",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 7, Anx 8, Str 14",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_27378",
+      "source_row_id": 27378,
+      "name": "Participant #27378",
+      "subtitle": "Real unseen test case (Age 42, MY) \u2014 True DASS-42: Dep 11, Anx 7, Str 13",
+      "age": 42,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30151",
+      "source_row_id": 30151,
+      "name": "Participant #30151",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 7, Anx 6, Str 17",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 17,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_20191",
+      "source_row_id": 20191,
+      "name": "Participant #20191",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 2, Anx 8, Str 10",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_688",
+      "source_row_id": 688,
+      "name": "Participant #688",
+      "subtitle": "Real unseen test case (Age 23, RS) \u2014 True DASS-42: Dep 13, Anx 6, Str 16",
+      "age": 23,
+      "country": "RS",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 13,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_23174",
+      "source_row_id": 23174,
+      "name": "Participant #23174",
+      "subtitle": "Real unseen test case (Age 22, GB) \u2014 True DASS-42: Dep 2, Anx 8, Str 6",
+      "age": 22,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_13545",
+      "source_row_id": 13545,
+      "name": "Participant #13545",
+      "subtitle": "Real unseen test case (Age 13, US) \u2014 True DASS-42: Dep 10, Anx 3, Str 7",
+      "age": 13,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 7,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_39717",
+      "source_row_id": 39717,
+      "name": "Participant #39717",
+      "subtitle": "Real unseen test case (Age 48, US) \u2014 True DASS-42: Dep 12, Anx 9, Str 15",
+      "age": 48,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        2,
+        1,
+        2,
+        0,
+        0,
+        2,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 12,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_38838",
+      "source_row_id": 38838,
+      "name": "Participant #38838",
+      "subtitle": "Real unseen test case (Age 16, AU) \u2014 True DASS-42: Dep 9, Anx 7, Str 16",
+      "age": 16,
+      "country": "AU",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        2,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_38880",
+      "source_row_id": 38880,
+      "name": "Participant #38880",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 7, Anx 7, Str 18",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_5525",
+      "source_row_id": 5525,
+      "name": "Participant #5525",
+      "subtitle": "Real unseen test case (Age 13, PH) \u2014 True DASS-42: Dep 8, Anx 9, Str 8",
+      "age": 13,
+      "country": "PH",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_8684",
+      "source_row_id": 8684,
+      "name": "Participant #8684",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 12, Anx 5, Str 12",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 12,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 12,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_23727",
+      "source_row_id": 23727,
+      "name": "Participant #23727",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 10, Anx 7, Str 16",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_6822",
+      "source_row_id": 6822,
+      "name": "Participant #6822",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 10, Anx 6, Str 10",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30617",
+      "source_row_id": 30617,
+      "name": "Participant #30617",
+      "subtitle": "Real unseen test case (Age 28, MY) \u2014 True DASS-42: Dep 2, Anx 8, Str 10",
+      "age": 28,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_12219",
+      "source_row_id": 12219,
+      "name": "Participant #12219",
+      "subtitle": "Real unseen test case (Age 18, GB) \u2014 True DASS-42: Dep 10, Anx 2, Str 11",
+      "age": 18,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_15794",
+      "source_row_id": 15794,
+      "name": "Participant #15794",
+      "subtitle": "Real unseen test case (Age 29, LT) \u2014 True DASS-42: Dep 13, Anx 4, Str 11",
+      "age": 29,
+      "country": "LT",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 13,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_27231",
+      "source_row_id": 27231,
+      "name": "Participant #27231",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 10, Anx 5, Str 6",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_35783",
+      "source_row_id": 35783,
+      "name": "Participant #35783",
+      "subtitle": "Real unseen test case (Age 21, IN) \u2014 True DASS-42: Dep 10, Anx 5, Str 15",
+      "age": 21,
+      "country": "IN",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_29703",
+      "source_row_id": 29703,
+      "name": "Participant #29703",
+      "subtitle": "Real unseen test case (Age 33, GB) \u2014 True DASS-42: Dep 3, Anx 6, Str 17",
+      "age": 33,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 17,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_21699",
+      "source_row_id": 21699,
+      "name": "Participant #21699",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 10, Anx 4, Str 7",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 7,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_30540",
+      "source_row_id": 30540,
+      "name": "Participant #30540",
+      "subtitle": "Real unseen test case (Age 34, MY) \u2014 True DASS-42: Dep 8, Anx 8, Str 4",
+      "age": 34,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 4,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_3338",
+      "source_row_id": 3338,
+      "name": "Participant #3338",
+      "subtitle": "Real unseen test case (Age 20, NL) \u2014 True DASS-42: Dep 11, Anx 6, Str 7",
+      "age": 20,
+      "country": "NL",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 7,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_4936",
+      "source_row_id": 4936,
+      "name": "Participant #4936",
+      "subtitle": "Real unseen test case (Age 22, ID) \u2014 True DASS-42: Dep 4, Anx 9, Str 11",
+      "age": 22,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19346",
+      "source_row_id": 19346,
+      "name": "Participant #19346",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 5, Anx 9, Str 10",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_7622",
+      "source_row_id": 7622,
+      "name": "Participant #7622",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 10, Anx 3, Str 11",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_28228",
+      "source_row_id": 28228,
+      "name": "Participant #28228",
+      "subtitle": "Real unseen test case (Age 48, AU) \u2014 True DASS-42: Dep 3, Anx 3, Str 18",
+      "age": 48,
+      "country": "AU",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_26987",
+      "source_row_id": 26987,
+      "name": "Participant #26987",
+      "subtitle": "Real unseen test case (Age 27, TR) \u2014 True DASS-42: Dep 6, Anx 8, Str 18",
+      "age": 27,
+      "country": "TR",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_23468",
+      "source_row_id": 23468,
+      "name": "Participant #23468",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 2, Anx 8, Str 12",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        3,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 12,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_1861",
+      "source_row_id": 1861,
+      "name": "Participant #1861",
+      "subtitle": "Real unseen test case (Age 46, US) \u2014 True DASS-42: Dep 8, Anx 9, Str 12",
+      "age": 46,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 12,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_12262",
+      "source_row_id": 12262,
+      "name": "Participant #12262",
+      "subtitle": "Real unseen test case (Age 46, GR) \u2014 True DASS-42: Dep 0, Anx 6, Str 16",
+      "age": 46,
+      "country": "GR",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_29119",
+      "source_row_id": 29119,
+      "name": "Participant #29119",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 3, Anx 8, Str 9",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 9,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_9229",
+      "source_row_id": 9229,
+      "name": "Participant #9229",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 10, Anx 5, Str 8",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 8,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19072",
+      "source_row_id": 19072,
+      "name": "Participant #19072",
+      "subtitle": "Real unseen test case (Age 28, MY) \u2014 True DASS-42: Dep 10, Anx 7, Str 18",
+      "age": 28,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_1845",
+      "source_row_id": 1845,
+      "name": "Participant #1845",
+      "subtitle": "Real unseen test case (Age 40, MX) \u2014 True DASS-42: Dep 12, Anx 4, Str 10",
+      "age": 40,
+      "country": "MX",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 12,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_4105",
+      "source_row_id": 4105,
+      "name": "Participant #4105",
+      "subtitle": "Real unseen test case (Age 19, US) \u2014 True DASS-42: Dep 12, Anx 2, Str 5",
+      "age": 19,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 12,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 2,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 5,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_22805",
+      "source_row_id": 22805,
+      "name": "Participant #22805",
+      "subtitle": "Real unseen test case (Age 27, MY) \u2014 True DASS-42: Dep 11, Anx 9, Str 9",
+      "age": 27,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 9,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_32049",
+      "source_row_id": 32049,
+      "name": "Participant #32049",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 12, Anx 8, Str 5",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 12,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 5,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_25227",
+      "source_row_id": 25227,
+      "name": "Participant #25227",
+      "subtitle": "Real unseen test case (Age 26, MY) \u2014 True DASS-42: Dep 8, Anx 7, Str 15",
+      "age": 26,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_19270",
+      "source_row_id": 19270,
+      "name": "Participant #19270",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 16, Anx 14, Str 19",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 19,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_15237",
+      "source_row_id": 15237,
+      "name": "Participant #15237",
+      "subtitle": "Real unseen test case (Age 28, GB) \u2014 True DASS-42: Dep 8, Anx 11, Str 15",
+      "age": 28,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_6584",
+      "source_row_id": 6584,
+      "name": "Participant #6584",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 16, Anx 9, Str 22",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 22,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_15269",
+      "source_row_id": 15269,
+      "name": "Participant #15269",
+      "subtitle": "Real unseen test case (Age 13, MY) \u2014 True DASS-42: Dep 14, Anx 4, Str 24",
+      "age": 13,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        0,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_29958",
+      "source_row_id": 29958,
+      "name": "Participant #29958",
+      "subtitle": "Real unseen test case (Age 16, US) \u2014 True DASS-42: Dep 15, Anx 12, Str 16",
+      "age": 16,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 15,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_37146",
+      "source_row_id": 37146,
+      "name": "Participant #37146",
+      "subtitle": "Real unseen test case (Age 29, MY) \u2014 True DASS-42: Dep 4, Anx 3, Str 23",
+      "age": 29,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 23,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_4372",
+      "source_row_id": 4372,
+      "name": "Participant #4372",
+      "subtitle": "Real unseen test case (Age 55, GB) \u2014 True DASS-42: Dep 14, Anx 11, Str 18",
+      "age": 55,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_8469",
+      "source_row_id": 8469,
+      "name": "Participant #8469",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 6, Anx 4, Str 20",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 20,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_21575",
+      "source_row_id": 21575,
+      "name": "Participant #21575",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 9, Anx 11, Str 22",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 22,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_34369",
+      "source_row_id": 34369,
+      "name": "Participant #34369",
+      "subtitle": "Real unseen test case (Age 26, MY) \u2014 True DASS-42: Dep 16, Anx 7, Str 15",
+      "age": 26,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_18419",
+      "source_row_id": 18419,
+      "name": "Participant #18419",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 20, Anx 7, Str 13",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        3,
+        2,
+        1,
+        1,
+        3,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 20,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_36341",
+      "source_row_id": 36341,
+      "name": "Participant #36341",
+      "subtitle": "Real unseen test case (Age 17, MY) \u2014 True DASS-42: Dep 18, Anx 5, Str 18",
+      "age": 17,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        0,
+        2,
+        0,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 18,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_13621",
+      "source_row_id": 13621,
+      "name": "Participant #13621",
+      "subtitle": "Real unseen test case (Age 21, US) \u2014 True DASS-42: Dep 16, Anx 8, Str 19",
+      "age": 21,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        3,
+        2,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 19,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_19525",
+      "source_row_id": 19525,
+      "name": "Participant #19525",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 16, Anx 5, Str 16",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_35849",
+      "source_row_id": 35849,
+      "name": "Participant #35849",
+      "subtitle": "Real unseen test case (Age 55, US) \u2014 True DASS-42: Dep 20, Anx 3, Str 17",
+      "age": 55,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1,
+        2,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 20,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 17,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_35087",
+      "source_row_id": 35087,
+      "name": "Participant #35087",
+      "subtitle": "Real unseen test case (Age 30, MY) \u2014 True DASS-42: Dep 9, Anx 11, Str 14",
+      "age": 30,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_3425",
+      "source_row_id": 3425,
+      "name": "Participant #3425",
+      "subtitle": "Real unseen test case (Age 33, US) \u2014 True DASS-42: Dep 9, Anx 13, Str 24",
+      "age": 33,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        1,
+        0,
+        2,
+        0,
+        2,
+        2,
+        1,
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        0,
+        2,
+        1,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_23530",
+      "source_row_id": 23530,
+      "name": "Participant #23530",
+      "subtitle": "Real unseen test case (Age 49, US) \u2014 True DASS-42: Dep 14, Anx 0, Str 2",
+      "age": 49,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 2,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_11930",
+      "source_row_id": 11930,
+      "name": "Participant #11930",
+      "subtitle": "Real unseen test case (Age 23, RO) \u2014 True DASS-42: Dep 19, Anx 5, Str 15",
+      "age": 23,
+      "country": "RO",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 19,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_15618",
+      "source_row_id": 15618,
+      "name": "Participant #15618",
+      "subtitle": "Real unseen test case (Age 21, SG) \u2014 True DASS-42: Dep 15, Anx 13, Str 16",
+      "age": 21,
+      "country": "SG",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 15,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_12875",
+      "source_row_id": 12875,
+      "name": "Participant #12875",
+      "subtitle": "Real unseen test case (Age 19, ID) \u2014 True DASS-42: Dep 11, Anx 8, Str 20",
+      "age": 19,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        3,
+        2,
+        0,
+        0,
+        2,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        2,
+        0,
+        3,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 20,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_23",
+      "source_row_id": 23,
+      "name": "Participant #23",
+      "subtitle": "Real unseen test case (Age 19, EC) \u2014 True DASS-42: Dep 18, Anx 13, Str 24",
+      "age": 19,
+      "country": "EC",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        1,
+        3,
+        3,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 18,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_19413",
+      "source_row_id": 19413,
+      "name": "Participant #19413",
+      "subtitle": "Real unseen test case (Age 16, ES) \u2014 True DASS-42: Dep 20, Anx 9, Str 14",
+      "age": 16,
+      "country": "ES",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 20,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_33410",
+      "source_row_id": 33410,
+      "name": "Participant #33410",
+      "subtitle": "Real unseen test case (Age 25, SE) \u2014 True DASS-42: Dep 16, Anx 5, Str 13",
+      "age": 25,
+      "country": "SE",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_32666",
+      "source_row_id": 32666,
+      "name": "Participant #32666",
+      "subtitle": "Real unseen test case (Age 16, BN) \u2014 True DASS-42: Dep 9, Anx 11, Str 12",
+      "age": 16,
+      "country": "BN",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 12,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_25811",
+      "source_row_id": 25811,
+      "name": "Participant #25811",
+      "subtitle": "Real unseen test case (Age 28, FR) \u2014 True DASS-42: Dep 15, Anx 7, Str 3",
+      "age": 28,
+      "country": "FR",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 15,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 3,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_35693",
+      "source_row_id": 35693,
+      "name": "Participant #35693",
+      "subtitle": "Real unseen test case (Age 26, MY) \u2014 True DASS-42: Dep 11, Anx 11, Str 16",
+      "age": 26,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        3,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        0,
+        3,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_7531",
+      "source_row_id": 7531,
+      "name": "Participant #7531",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 20, Anx 12, Str 11",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        0,
+        3,
+        3,
+        0,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 20,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_28048",
+      "source_row_id": 28048,
+      "name": "Participant #28048",
+      "subtitle": "Real unseen test case (Age 40, US) \u2014 True DASS-42: Dep 13, Anx 12, Str 21",
+      "age": 40,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 13,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_36360",
+      "source_row_id": 36360,
+      "name": "Participant #36360",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 10, Anx 14, Str 17",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        0,
+        2,
+        2,
+        2,
+        0,
+        0,
+        2,
+        2,
+        1,
+        0,
+        2,
+        0,
+        0,
+        2,
+        0,
+        2,
+        2,
+        2,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 17,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_16709",
+      "source_row_id": 16709,
+      "name": "Participant #16709",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 14, Anx 8, Str 15",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        2,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_38136",
+      "source_row_id": 38136,
+      "name": "Participant #38136",
+      "subtitle": "Real unseen test case (Age 18, US) \u2014 True DASS-42: Dep 17, Anx 5, Str 24",
+      "age": 18,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        2,
+        2,
+        0,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 17,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 5,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_2009",
+      "source_row_id": 2009,
+      "name": "Participant #2009",
+      "subtitle": "Real unseen test case (Age 26, GB) \u2014 True DASS-42: Dep 16, Anx 9, Str 13",
+      "age": 26,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        0,
+        0,
+        2,
+        1,
+        0,
+        0,
+        2,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 9,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_25943",
+      "source_row_id": 25943,
+      "name": "Participant #25943",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 18, Anx 8, Str 19",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 18,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 19,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_565",
+      "source_row_id": 565,
+      "name": "Participant #565",
+      "subtitle": "Real unseen test case (Age 17, MX) \u2014 True DASS-42: Dep 18, Anx 6, Str 11",
+      "age": 17,
+      "country": "MX",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        0,
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 18,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_5377",
+      "source_row_id": 5377,
+      "name": "Participant #5377",
+      "subtitle": "Real unseen test case (Age 16, MY) \u2014 True DASS-42: Dep 11, Anx 12, Str 21",
+      "age": 16,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        0,
+        0,
+        1,
+        1,
+        0,
+        2,
+        3,
+        1,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_30462",
+      "source_row_id": 30462,
+      "name": "Participant #30462",
+      "subtitle": "Real unseen test case (Age 28, MY) \u2014 True DASS-42: Dep 15, Anx 14, Str 13",
+      "age": 28,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 15,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_36028",
+      "source_row_id": 36028,
+      "name": "Participant #36028",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 19, Anx 14, Str 22",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        2,
+        3,
+        1,
+        2,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 19,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 22,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_4932",
+      "source_row_id": 4932,
+      "name": "Participant #4932",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 15, Anx 13, Str 15",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        1,
+        2,
+        0,
+        1,
+        3,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 15,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_13671",
+      "source_row_id": 13671,
+      "name": "Participant #13671",
+      "subtitle": "Real unseen test case (Age 29, NONE) \u2014 True DASS-42: Dep 20, Anx 11, Str 18",
+      "age": 29,
+      "country": "NONE",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        3,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 20,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 11,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_23050",
+      "source_row_id": 23050,
+      "name": "Participant #23050",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 9, Anx 15, Str 21",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        0,
+        2,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        3,
+        0,
+        0,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_19401",
+      "source_row_id": 19401,
+      "name": "Participant #19401",
+      "subtitle": "Real unseen test case (Age 21, ID) \u2014 True DASS-42: Dep 25, Anx 12, Str 14",
+      "age": 21,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_12545",
+      "source_row_id": 12545,
+      "name": "Participant #12545",
+      "subtitle": "Real unseen test case (Age 17, US) \u2014 True DASS-42: Dep 6, Anx 16, Str 6",
+      "age": 17,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        2,
+        1,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 6,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_9354",
+      "source_row_id": 9354,
+      "name": "Participant #9354",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 19, Anx 19, Str 30",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        0,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        3,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 19,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 19,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 30,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_20886",
+      "source_row_id": 20886,
+      "name": "Participant #20886",
+      "subtitle": "Real unseen test case (Age 18, MY) \u2014 True DASS-42: Dep 10, Anx 16, Str 12",
+      "age": 18,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        0,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        0,
+        1,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 12,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_29969",
+      "source_row_id": 29969,
+      "name": "Participant #29969",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 27, Anx 16, Str 14",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 27,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_16741",
+      "source_row_id": 16741,
+      "name": "Participant #16741",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 25, Anx 16, Str 16",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_20503",
+      "source_row_id": 20503,
+      "name": "Participant #20503",
+      "subtitle": "Real unseen test case (Age 16, MY) \u2014 True DASS-42: Dep 27, Anx 19, Str 24",
+      "age": 16,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        0,
+        2,
+        2,
+        0,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3,
+        1,
+        3,
+        1,
+        3,
+        0,
+        1,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 27,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 19,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_22811",
+      "source_row_id": 22811,
+      "name": "Participant #22811",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 27, Anx 17, Str 25",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        1,
+        0,
+        3,
+        0,
+        0,
+        2,
+        3,
+        3,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        0,
+        0,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 27,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 17,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_4687",
+      "source_row_id": 4687,
+      "name": "Participant #4687",
+      "subtitle": "Real unseen test case (Age 31, MY) \u2014 True DASS-42: Dep 23, Anx 14, Str 20",
+      "age": 31,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        0,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        0,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 23,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 20,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_4909",
+      "source_row_id": 4909,
+      "name": "Participant #4909",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 27, Anx 14, Str 22",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        0,
+        1,
+        2,
+        2,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        2,
+        1,
+        3,
+        3,
+        0,
+        0,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 27,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 22,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_30567",
+      "source_row_id": 30567,
+      "name": "Participant #30567",
+      "subtitle": "Real unseen test case (Age 32, MY) \u2014 True DASS-42: Dep 27, Anx 13, Str 21",
+      "age": 32,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        2,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        1,
+        2,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 27,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_5433",
+      "source_row_id": 5433,
+      "name": "Participant #5433",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 22, Anx 13, Str 21",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        3,
+        0,
+        1,
+        1,
+        3,
+        1,
+        1,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 22,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_5686",
+      "source_row_id": 5686,
+      "name": "Participant #5686",
+      "subtitle": "Real unseen test case (Age 18, US) \u2014 True DASS-42: Dep 6, Anx 16, Str 10",
+      "age": 18,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        0,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 6,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 10,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_29827",
+      "source_row_id": 29827,
+      "name": "Participant #29827",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 14, Anx 15, Str 23",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        2,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 23,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_24775",
+      "source_row_id": 24775,
+      "name": "Participant #24775",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 10, Anx 18, Str 21",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        0,
+        0,
+        3,
+        1,
+        3,
+        2,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        3,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 18,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_820",
+      "source_row_id": 820,
+      "name": "Participant #820",
+      "subtitle": "Real unseen test case (Age 29, MY) \u2014 True DASS-42: Dep 25, Anx 13, Str 28",
+      "age": 29,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        1,
+        2,
+        2,
+        0,
+        0,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 28,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_38225",
+      "source_row_id": 38225,
+      "name": "Participant #38225",
+      "subtitle": "Real unseen test case (Age 20, ID) \u2014 True DASS-42: Dep 25, Anx 12, Str 15",
+      "age": 20,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        2,
+        0,
+        1,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_30456",
+      "source_row_id": 30456,
+      "name": "Participant #30456",
+      "subtitle": "Real unseen test case (Age 29, MY) \u2014 True DASS-42: Dep 9, Anx 15, Str 13",
+      "age": 29,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        3,
+        0,
+        1,
+        1,
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 9,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 13,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_19229",
+      "source_row_id": 19229,
+      "name": "Participant #19229",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 22, Anx 17, Str 18",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        1,
+        0,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        0,
+        2,
+        3,
+        1,
+        0,
+        1,
+        3,
+        2,
+        2,
+        0,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 22,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 17,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_26692",
+      "source_row_id": 26692,
+      "name": "Participant #26692",
+      "subtitle": "Real unseen test case (Age 19, CA) \u2014 True DASS-42: Dep 8, Anx 16, Str 11",
+      "age": 19,
+      "country": "CA",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        2,
+        0,
+        1,
+        1,
+        0,
+        0,
+        2,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_3498",
+      "source_row_id": 3498,
+      "name": "Participant #3498",
+      "subtitle": "Real unseen test case (Age 22, US) \u2014 True DASS-42: Dep 16, Anx 16, Str 25",
+      "age": 22,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_1067",
+      "source_row_id": 1067,
+      "name": "Participant #1067",
+      "subtitle": "Real unseen test case (Age 51, CA) \u2014 True DASS-42: Dep 17, Anx 15, Str 9",
+      "age": 51,
+      "country": "CA",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        2,
+        1,
+        0,
+        2,
+        1,
+        0,
+        1,
+        0,
+        1,
+        1,
+        0,
+        2,
+        2,
+        1,
+        1,
+        2,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 17,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 9,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_11650",
+      "source_row_id": 11650,
+      "name": "Participant #11650",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 26, Anx 13, Str 30",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        2,
+        0,
+        2,
+        0,
+        0,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        0,
+        3,
+        0,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 26,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 30,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_32696",
+      "source_row_id": 32696,
+      "name": "Participant #32696",
+      "subtitle": "Real unseen test case (Age 19, NONE) \u2014 True DASS-42: Dep 18, Anx 15, Str 11",
+      "age": 19,
+      "country": "NONE",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        0,
+        3,
+        0,
+        0,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0,
+        1,
+        0,
+        3,
+        0,
+        1,
+        1,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 18,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_1841",
+      "source_row_id": 1841,
+      "name": "Participant #1841",
+      "subtitle": "Real unseen test case (Age 18, NONE) \u2014 True DASS-42: Dep 18, Anx 19, Str 21",
+      "age": 18,
+      "country": "NONE",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        0,
+        0,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        2,
+        1,
+        1,
+        1,
+        2,
+        3,
+        2,
+        2,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 18,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 19,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_24797",
+      "source_row_id": 24797,
+      "name": "Participant #24797",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 26, Anx 15, Str 33",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        3,
+        2,
+        0,
+        3,
+        2,
+        0,
+        1,
+        1,
+        1,
+        3,
+        3,
+        3,
+        1,
+        1,
+        1,
+        2,
+        2,
+        0,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 26,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 33,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_12004",
+      "source_row_id": 12004,
+      "name": "Participant #12004",
+      "subtitle": "Real unseen test case (Age 14, US) \u2014 True DASS-42: Dep 26, Anx 3, Str 11",
+      "age": 14,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        3,
+        1,
+        3,
+        0,
+        0,
+        0,
+        0,
+        3,
+        1,
+        0,
+        1,
+        2,
+        0,
+        1,
+        3,
+        0,
+        0,
+        0,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 26,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 3,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 11,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_10272",
+      "source_row_id": 10272,
+      "name": "Participant #10272",
+      "subtitle": "Real unseen test case (Age 15, US) \u2014 True DASS-42: Dep 13, Anx 17, Str 24",
+      "age": 15,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        1,
+        3,
+        2,
+        0,
+        2,
+        3,
+        0,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        0,
+        1,
+        2,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 13,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 17,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_5758",
+      "source_row_id": 5758,
+      "name": "Participant #5758",
+      "subtitle": "Real unseen test case (Age 17, MY) \u2014 True DASS-42: Dep 25, Anx 18, Str 21",
+      "age": 17,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        3,
+        1,
+        1,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 18,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_25963",
+      "source_row_id": 25963,
+      "name": "Participant #25963",
+      "subtitle": "Real unseen test case (Age 40, MY) \u2014 True DASS-42: Dep 22, Anx 0, Str 2",
+      "age": 40,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        0,
+        1,
+        0,
+        2,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        0,
+        1,
+        0,
+        0,
+        2,
+        2,
+        0,
+        0,
+        0,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 22,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 0,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 2,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_10874",
+      "source_row_id": 10874,
+      "name": "Participant #10874",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 11, Anx 19, Str 25",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0,
+        2,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        3,
+        1,
+        1,
+        3,
+        1,
+        3,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 19,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_3996",
+      "source_row_id": 3996,
+      "name": "Participant #3996",
+      "subtitle": "Real unseen test case (Age 33, US) \u2014 True DASS-42: Dep 10, Anx 7, Str 26",
+      "age": 33,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        0,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 10,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 7,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 26,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_16813",
+      "source_row_id": 16813,
+      "name": "Participant #16813",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 22, Anx 10, Str 19",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        0,
+        0,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        0,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 22,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 10,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 19,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_8049",
+      "source_row_id": 8049,
+      "name": "Participant #8049",
+      "subtitle": "Real unseen test case (Age 16, MY) \u2014 True DASS-42: Dep 25, Anx 14, Str 18",
+      "age": 16,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        1,
+        1,
+        0,
+        1,
+        2,
+        2,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_31920",
+      "source_row_id": 31920,
+      "name": "Participant #31920",
+      "subtitle": "Real unseen test case (Age 19, MY) \u2014 True DASS-42: Dep 13, Anx 17, Str 32",
+      "age": 19,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        0,
+        0,
+        2,
+        1,
+        3,
+        1,
+        3,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 13,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 17,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_29622",
+      "source_row_id": 29622,
+      "name": "Participant #29622",
+      "subtitle": "Real unseen test case (Age 22, US) \u2014 True DASS-42: Dep 4, Anx 19, Str 31",
+      "age": 22,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        0,
+        2,
+        0,
+        2,
+        1,
+        3,
+        0,
+        0,
+        1,
+        2,
+        0,
+        3,
+        3,
+        0,
+        1,
+        2,
+        2,
+        3,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 19,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 31,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_22298",
+      "source_row_id": 22298,
+      "name": "Participant #22298",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 21, Anx 18, Str 24",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        2,
+        2,
+        1,
+        2,
+        1,
+        0,
+        2,
+        3,
+        1,
+        0,
+        2,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 21,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 18,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_20204",
+      "source_row_id": 20204,
+      "name": "Participant #20204",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 24, Anx 18, Str 25",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        0,
+        0,
+        1,
+        0,
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        3,
+        0,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 24,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 18,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_24237",
+      "source_row_id": 24237,
+      "name": "Participant #24237",
+      "subtitle": "Real unseen test case (Age 31, BR) \u2014 True DASS-42: Dep 26, Anx 4, Str 16",
+      "age": 31,
+      "country": "BR",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        1,
+        0,
+        3,
+        1,
+        0,
+        2,
+        1,
+        1,
+        1,
+        3,
+        2,
+        1,
+        0,
+        3,
+        1,
+        1,
+        0,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 26,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 4,
+          "label": "Normal"
+        },
+        "stress": {
+          "score": 16,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_32500",
+      "source_row_id": 32500,
+      "name": "Participant #32500",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 28, Anx 27, Str 24",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        1,
+        3,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        2,
+        2,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 28,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 27,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 24,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_2670",
+      "source_row_id": 2670,
+      "name": "Participant #2670",
+      "subtitle": "Real unseen test case (Age 16, RU) \u2014 True DASS-42: Dep 42, Anx 29, Str 18",
+      "age": 16,
+      "country": "RU",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        0,
+        1,
+        3,
+        3,
+        0,
+        2,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 42,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 29,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 18,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_899",
+      "source_row_id": 899,
+      "name": "Participant #899",
+      "subtitle": "Real unseen test case (Age 13, US) \u2014 True DASS-42: Dep 39, Anx 32, Str 36",
+      "age": 13,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        2,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 39,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 36,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_25839",
+      "source_row_id": 25839,
+      "name": "Participant #25839",
+      "subtitle": "Real unseen test case (Age 24, MY) \u2014 True DASS-42: Dep 33, Anx 24, Str 40",
+      "age": 24,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        1,
+        2,
+        3,
+        3,
+        1,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 33,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 24,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 40,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_1141",
+      "source_row_id": 1141,
+      "name": "Participant #1141",
+      "subtitle": "Real unseen test case (Age 24, PL) \u2014 True DASS-42: Dep 34, Anx 20, Str 36",
+      "age": 24,
+      "country": "PL",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        2,
+        0,
+        3,
+        3,
+        1,
+        3,
+        2,
+        1,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 34,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 20,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 36,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_32262",
+      "source_row_id": 32262,
+      "name": "Participant #32262",
+      "subtitle": "Real unseen test case (Age 16, GB) \u2014 True DASS-42: Dep 11, Anx 36, Str 31",
+      "age": 16,
+      "country": "GB",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        3,
+        0,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3,
+        1,
+        3,
+        2,
+        1,
+        0,
+        1,
+        3,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 11,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 36,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 31,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_4906",
+      "source_row_id": 4906,
+      "name": "Participant #4906",
+      "subtitle": "Real unseen test case (Age 19, ID) \u2014 True DASS-42: Dep 36, Anx 32, Str 28",
+      "age": 19,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        2,
+        3,
+        3,
+        1,
+        3,
+        3,
+        1,
+        3,
+        1,
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 36,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 28,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_8447",
+      "source_row_id": 8447,
+      "name": "Participant #8447",
+      "subtitle": "Real unseen test case (Age 20, NZ) \u2014 True DASS-42: Dep 32, Anx 8, Str 15",
+      "age": 20,
+      "country": "NZ",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        2,
+        0,
+        1,
+        2,
+        0,
+        0,
+        0,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        3,
+        2,
+        2,
+        0,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 8,
+          "label": "Mild"
+        },
+        "stress": {
+          "score": 15,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_7247",
+      "source_row_id": 7247,
+      "name": "Participant #7247",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 13, Anx 22, Str 32",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        0,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1,
+        1,
+        1,
+        1,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 13,
+          "label": "Mild"
+        },
+        "anxiety": {
+          "score": 22,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_36561",
+      "source_row_id": 36561,
+      "name": "Participant #36561",
+      "subtitle": "Real unseen test case (Age 17, MY) \u2014 True DASS-42: Dep 42, Anx 31, Str 41",
+      "age": 17,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 42,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 31,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 41,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_3638",
+      "source_row_id": 3638,
+      "name": "Participant #3638",
+      "subtitle": "Real unseen test case (Age 39, US) \u2014 True DASS-42: Dep 40, Anx 21, Str 37",
+      "age": 39,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        2,
+        3,
+        1,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        1,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 40,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 21,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 37,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_31159",
+      "source_row_id": 31159,
+      "name": "Participant #31159",
+      "subtitle": "Real unseen test case (Age 33, MY) \u2014 True DASS-42: Dep 40, Anx 34, Str 34",
+      "age": 33,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        2,
+        3,
+        3,
+        2,
+        2,
+        0,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 40,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 34,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 34,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_37968",
+      "source_row_id": 37968,
+      "name": "Participant #37968",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 39, Anx 31, Str 34",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 39,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 31,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 34,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_24619",
+      "source_row_id": 24619,
+      "name": "Participant #24619",
+      "subtitle": "Real unseen test case (Age 18, US) \u2014 True DASS-42: Dep 16, Anx 24, Str 32",
+      "age": 18,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        3,
+        1,
+        0,
+        0,
+        3,
+        1,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        2,
+        1,
+        0,
+        1,
+        2,
+        2,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 16,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 24,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_7407",
+      "source_row_id": 7407,
+      "name": "Participant #7407",
+      "subtitle": "Real unseen test case (Age 15, NONE) \u2014 True DASS-42: Dep 20, Anx 21, Str 25",
+      "age": 15,
+      "country": "NONE",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        0,
+        1,
+        1,
+        3,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        2,
+        1,
+        2,
+        0,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 20,
+          "label": "Moderate"
+        },
+        "anxiety": {
+          "score": 21,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_34750",
+      "source_row_id": 34750,
+      "name": "Participant #34750",
+      "subtitle": "Real unseen test case (Age 15, PL) \u2014 True DASS-42: Dep 32, Anx 32, Str 32",
+      "age": 15,
+      "country": "PL",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        3,
+        1,
+        1,
+        0,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        3,
+        1,
+        3,
+        1,
+        3,
+        3,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_11155",
+      "source_row_id": 11155,
+      "name": "Participant #11155",
+      "subtitle": "Real unseen test case (Age 16, ID) \u2014 True DASS-42: Dep 36, Anx 16, Str 17",
+      "age": 16,
+      "country": "ID",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        3,
+        2,
+        0,
+        2,
+        0,
+        0,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        1,
+        2,
+        3,
+        1,
+        2,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 36,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 16,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 17,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_32843",
+      "source_row_id": 32843,
+      "name": "Participant #32843",
+      "subtitle": "Real unseen test case (Age 18, MY) \u2014 True DASS-42: Dep 28, Anx 25, Str 29",
+      "age": 18,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        0,
+        1,
+        0,
+        1,
+        2,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        1,
+        2,
+        2,
+        3,
+        1,
+        3,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 28,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 25,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 29,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_5957",
+      "source_row_id": 5957,
+      "name": "Participant #5957",
+      "subtitle": "Real unseen test case (Age 15, MY) \u2014 True DASS-42: Dep 33, Anx 38, Str 36",
+      "age": 15,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        1,
+        3,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 33,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 38,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 36,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_28094",
+      "source_row_id": 28094,
+      "name": "Participant #28094",
+      "subtitle": "Real unseen test case (Age 15, US) \u2014 True DASS-42: Dep 42, Anx 15, Str 14",
+      "age": 15,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        2,
+        3,
+        0,
+        3,
+        0,
+        0,
+        0,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 42,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 15,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 14,
+          "label": "Normal"
+        }
+      }
+    },
+    {
+      "id": "op_3200",
+      "source_row_id": 3200,
+      "name": "Participant #3200",
+      "subtitle": "Real unseen test case (Age 30, US) \u2014 True DASS-42: Dep 37, Anx 12, Str 17",
+      "age": 30,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        3,
+        0,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        1,
+        1,
+        3,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        0,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 37,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 12,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 17,
+          "label": "Mild"
+        }
+      }
+    },
+    {
+      "id": "op_10245",
+      "source_row_id": 10245,
+      "name": "Participant #10245",
+      "subtitle": "Real unseen test case (Age 20, RU) \u2014 True DASS-42: Dep 36, Anx 14, Str 31",
+      "age": 20,
+      "country": "RU",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        2,
+        0,
+        2,
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        1,
+        2,
+        0,
+        3,
+        3,
+        2,
+        0,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 36,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 31,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_15635",
+      "source_row_id": 15635,
+      "name": "Participant #15635",
+      "subtitle": "Real unseen test case (Age 16, US) \u2014 True DASS-42: Dep 40, Anx 17, Str 28",
+      "age": 16,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        2,
+        1,
+        0,
+        3,
+        1,
+        2,
+        3,
+        0,
+        3,
+        2,
+        3,
+        3,
+        1,
+        0,
+        3,
+        3,
+        2,
+        3,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 40,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 17,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 28,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_14949",
+      "source_row_id": 14949,
+      "name": "Participant #14949",
+      "subtitle": "Real unseen test case (Age 15, US) \u2014 True DASS-42: Dep 42, Anx 17, Str 30",
+      "age": 15,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        3,
+        1,
+        3,
+        3,
+        0,
+        1,
+        1,
+        3,
+        3,
+        2,
+        3,
+        2,
+        2,
+        3,
+        3,
+        3,
+        1,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 42,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 17,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 30,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_9018",
+      "source_row_id": 9018,
+      "name": "Participant #9018",
+      "subtitle": "Real unseen test case (Age 18, MY) \u2014 True DASS-42: Dep 30, Anx 13, Str 21",
+      "age": 18,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        0,
+        3,
+        3,
+        0,
+        1,
+        2,
+        0,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        1,
+        0,
+        3,
+        2,
+        2,
+        0,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 30,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 13,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 21,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_15882",
+      "source_row_id": 15882,
+      "name": "Participant #15882",
+      "subtitle": "Real unseen test case (Age 33, MY) \u2014 True DASS-42: Dep 40, Anx 14, Str 26",
+      "age": 33,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2,
+        3,
+        2,
+        3,
+        3,
+        2,
+        0,
+        3,
+        3,
+        2,
+        1,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 40,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 14,
+          "label": "Moderate"
+        },
+        "stress": {
+          "score": 26,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_1154",
+      "source_row_id": 1154,
+      "name": "Participant #1154",
+      "subtitle": "Real unseen test case (Age 17, PH) \u2014 True DASS-42: Dep 29, Anx 25, Str 28",
+      "age": 17,
+      "country": "PH",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        1,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 29,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 25,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 28,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_36189",
+      "source_row_id": 36189,
+      "name": "Participant #36189",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 27, Anx 21, Str 25",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        1,
+        3,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        1,
+        2,
+        2,
+        1,
+        1,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 27,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 21,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_24049",
+      "source_row_id": 24049,
+      "name": "Participant #24049",
+      "subtitle": "Real unseen test case (Age 25, MY) \u2014 True DASS-42: Dep 8, Anx 24, Str 25",
+      "age": 25,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        2,
+        0,
+        3,
+        2,
+        2,
+        2,
+        1,
+        3,
+        0,
+        2,
+        2,
+        2,
+        2,
+        3,
+        0,
+        0,
+        3,
+        0,
+        2,
+        0
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 8,
+          "label": "Normal"
+        },
+        "anxiety": {
+          "score": 24,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 25,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_14121",
+      "source_row_id": 14121,
+      "name": "Participant #14121",
+      "subtitle": "Real unseen test case (Age 34, US) \u2014 True DASS-42: Dep 31, Anx 25, Str 32",
+      "age": 34,
+      "country": "US",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        2,
+        1,
+        1,
+        3,
+        3,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        2
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 31,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 25,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_4778",
+      "source_row_id": 4778,
+      "name": "Participant #4778",
+      "subtitle": "Real unseen test case (Age 22, MY) \u2014 True DASS-42: Dep 33, Anx 23, Str 27",
+      "age": 22,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        2,
+        1,
+        2,
+        2,
+        3,
+        3,
+        1,
+        1,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        1,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 33,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 23,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 27,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_19681",
+      "source_row_id": 19681,
+      "name": "Participant #19681",
+      "subtitle": "Real unseen test case (Age 15, MY) \u2014 True DASS-42: Dep 35, Anx 32, Str 36",
+      "age": 15,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        3,
+        2,
+        0,
+        3,
+        0,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        0,
+        3,
+        3,
+        3,
+        3,
+        3,
+        0,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 35,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 36,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_13734",
+      "source_row_id": 13734,
+      "name": "Participant #13734",
+      "subtitle": "Real unseen test case (Age 23, IN) \u2014 True DASS-42: Dep 37, Anx 26, Str 35",
+      "age": 23,
+      "country": "IN",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        0,
+        3,
+        2,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        1,
+        3,
+        3,
+        2,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 37,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 26,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 35,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_8173",
+      "source_row_id": 8173,
+      "name": "Participant #8173",
+      "subtitle": "Real unseen test case (Age 23, MY) \u2014 True DASS-42: Dep 34, Anx 26, Str 29",
+      "age": 23,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        1,
+        3,
+        1,
+        1,
+        2,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 34,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 26,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 29,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_39354",
+      "source_row_id": 39354,
+      "name": "Participant #39354",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 25, Anx 28, Str 32",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        1,
+        3,
+        1,
+        3,
+        3,
+        0,
+        3,
+        3,
+        1,
+        3,
+        2,
+        3,
+        1,
+        0,
+        3,
+        3,
+        3,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 25,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 28,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_19770",
+      "source_row_id": 19770,
+      "name": "Participant #19770",
+      "subtitle": "Real unseen test case (Age 18, MY) \u2014 True DASS-42: Dep 26, Anx 25, Str 23",
+      "age": 18,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        3,
+        1,
+        1,
+        3,
+        1,
+        1,
+        1,
+        2,
+        0,
+        3,
+        3,
+        3,
+        2,
+        3,
+        1,
+        3,
+        1,
+        1,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 26,
+          "label": "Severe"
+        },
+        "anxiety": {
+          "score": 25,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 23,
+          "label": "Moderate"
+        }
+      }
+    },
+    {
+      "id": "op_17141",
+      "source_row_id": 17141,
+      "name": "Participant #17141",
+      "subtitle": "Real unseen test case (Age 27, MY) \u2014 True DASS-42: Dep 35, Anx 18, Str 32",
+      "age": 27,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        2,
+        2,
+        1,
+        2,
+        3,
+        1,
+        1,
+        1,
+        1,
+        2,
+        2,
+        3,
+        3,
+        2,
+        2,
+        3,
+        3,
+        0,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 35,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 18,
+          "label": "Severe"
+        },
+        "stress": {
+          "score": 32,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_27152",
+      "source_row_id": 27152,
+      "name": "Participant #27152",
+      "subtitle": "Real unseen test case (Age 22, IN) \u2014 True DASS-42: Dep 38, Anx 27, Str 33",
+      "age": 22,
+      "country": "IN",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        0,
+        3,
+        2,
+        2,
+        1,
+        3,
+        3,
+        2,
+        1,
+        3,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 38,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 27,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 33,
+          "label": "Severe"
+        }
+      }
+    },
+    {
+      "id": "op_20338",
+      "source_row_id": 20338,
+      "name": "Participant #20338",
+      "subtitle": "Real unseen test case (Age 21, MY) \u2014 True DASS-42: Dep 39, Anx 40, Str 41",
+      "age": 21,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3,
+        2,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        3,
+        1,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 39,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 40,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 41,
+          "label": "Extremely Severe"
+        }
+      }
+    },
+    {
+      "id": "op_8811",
+      "source_row_id": 8811,
+      "name": "Participant #8811",
+      "subtitle": "Real unseen test case (Age 20, MY) \u2014 True DASS-42: Dep 31, Anx 32, Str 33",
+      "age": 20,
+      "country": "MY",
+      "contextual_stress": 0.0,
+      "responses": [
+        2,
+        2,
+        3,
+        2,
+        3,
+        3,
+        1,
+        1,
+        3,
+        2,
+        3,
+        2,
+        2,
+        2,
+        1,
+        1,
+        3,
+        2,
+        2,
+        3,
+        1
+      ],
+      "ground_truth_dass42": {
+        "depression": {
+          "score": 31,
+          "label": "Extremely Severe"
+        },
+        "anxiety": {
+          "score": 32,
+          "label": "Extremely Severe"
+        },
+        "stress": {
+          "score": 33,
+          "label": "Severe"
+        }
+      }
+    }
+  ]
+}

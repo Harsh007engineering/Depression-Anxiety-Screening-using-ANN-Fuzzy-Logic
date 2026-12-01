@@ -1,6 +1,6 @@
 /**
  * High-Performance Chart.js Visualizer
- * Dual Theme Support (Light/Dark) + Dynamic Patient Score Markers
+ * Dual Theme Support (Light/Dark) + Linear Fuzzy Coordinate Marker
  */
 
 let radarChartInstance = null;
@@ -16,6 +16,24 @@ function getThemeColors() {
   };
 }
 
+function interpolateMembership(xArr, yArr, targetX) {
+  if (!xArr || !yArr || xArr.length === 0) return 0;
+  if (targetX <= xArr[0]) return yArr[0];
+  if (targetX >= xArr[xArr.length - 1]) return yArr[yArr.length - 1];
+
+  for (let i = 0; i < xArr.length - 1; i++) {
+    const x0 = xArr[i];
+    const x1 = xArr[i + 1];
+    if (targetX >= x0 && targetX <= x1) {
+      const span = x1 - x0;
+      if (span === 0) return yArr[i];
+      const t = (targetX - x0) / span;
+      return yArr[i] + t * (yArr[i + 1] - yArr[i]);
+    }
+  }
+  return 0;
+}
+
 export function initRadarChart(canvasId) {
   const canvas = document.getElementById(canvasId);
   if (!canvas) return;
@@ -29,10 +47,10 @@ export function initRadarChart(canvasId) {
   radarChartInstance = new Chart(ctx, {
     type: 'radar',
     data: {
-      labels: ['Depression Severity', 'Autonomic Anxiety', 'Nervous Tension / Stress'],
+      labels: ['Depression', 'Anxiety', 'Stress'],
       datasets: [
         {
-          label: 'Patient Severity (0-42)',
+          label: 'ANN Estimated DASS-42 (0-42)',
           data: [0, 0, 0],
           backgroundColor: 'rgba(99, 102, 241, 0.28)',
           borderColor: '#6366f1',
@@ -121,43 +139,53 @@ export function initFuzzyCurvesChart(canvasId, visualsData, currentSubscale = 'd
 
   const datasets = Object.keys(subscaleData).map(term => ({
     label: term.replace('_', ' '),
-    data: subscaleData[term],
+    data: xLabels.map((x, idx) => ({ x: x, y: subscaleData[term][idx] })),
     borderColor: colors[term] || '#818cf8',
     backgroundColor: 'transparent',
     borderWidth: 2.2,
     pointRadius: 0,
-    tension: 0.1
+    tension: 0
   }));
 
-  // Add Patient Score Marker line/point
+  // Draw crisp vertical score marker and exact membership intersections μ(x)
   if (currentPatientScore !== undefined && currentPatientScore !== null) {
-    const clampedScore = Math.max(0, Math.min(42, currentPatientScore));
-    // Find closest index in xLabels
-    let closestIdx = 0;
-    let minDiff = 999;
-    xLabels.forEach((x, i) => {
-      const diff = Math.abs(x - clampedScore);
-      if (diff < minDiff) {
-        minDiff = diff;
-        closestIdx = i;
-      }
-    });
-
-    const markerData = new Array(xLabels.length).fill(null);
-    markerData[closestIdx] = 1.0;
+    const clampedScore = Math.max(0, Math.min(42, Number(currentPatientScore)));
 
     datasets.push({
       label: `Patient Score: ${clampedScore.toFixed(1)} pt`,
-      data: markerData,
+      data: [
+        { x: clampedScore, y: 0 },
+        { x: clampedScore, y: 1.0 }
+      ],
       borderColor: '#ec4899',
       backgroundColor: '#ec4899',
-      pointBackgroundColor: '#ffffff',
-      pointBorderColor: '#ec4899',
-      pointBorderWidth: 3,
-      pointRadius: 8,
-      pointHoverRadius: 10,
-      showLine: false
+      borderDash: [5, 4],
+      borderWidth: 2.2,
+      pointRadius: [0, 5],
+      pointBackgroundColor: '#ec4899',
+      showLine: true
     });
+
+    const activeDots = [];
+    Object.keys(subscaleData).forEach(term => {
+      const muVal = interpolateMembership(xLabels, subscaleData[term], clampedScore);
+      if (muVal > 0.01) {
+        activeDots.push({ x: clampedScore, y: Number(muVal.toFixed(3)), term: term.replace('_', ' ') });
+      }
+    });
+
+    if (activeDots.length > 0) {
+      datasets.push({
+        label: 'Active Degrees μ(x)',
+        data: activeDots,
+        borderColor: '#ffffff',
+        backgroundColor: '#ec4899',
+        borderWidth: 2,
+        pointRadius: 6,
+        pointHoverRadius: 8,
+        showLine: false
+      });
+    }
   }
 
   if (fuzzyChartInstance) {
@@ -166,30 +194,30 @@ export function initFuzzyCurvesChart(canvasId, visualsData, currentSubscale = 'd
 
   fuzzyChartInstance = new Chart(ctx, {
     type: 'line',
-    data: {
-      labels: xLabels,
-      datasets: datasets
-    },
+    data: { datasets },
     options: {
       responsive: true,
       maintainAspectRatio: false,
       scales: {
         x: {
+          type: 'linear',
+          min: 0,
+          max: 42,
           title: {
             display: true,
             text: `${currentSubscale.toUpperCase()} Score Scale (0 to 42 points)`,
             color: theme.labelColor,
             font: { weight: '700', size: 11 }
           },
-          ticks: { color: theme.tickColor, maxTicksLimit: 15 },
+          ticks: { color: theme.tickColor, stepSize: 3 },
           grid: { color: theme.gridColor }
         },
         y: {
           min: 0,
-          max: 1.0,
+          max: 1.05,
           title: {
             display: true,
-            text: 'Degree of Membership μ(x) [0.0 - 1.0]',
+            text: window.innerWidth < 640 ? 'μ(x)' : 'Membership μ(x) [0 - 1]',
             color: theme.labelColor,
             font: { weight: '700', size: 11 }
           },
@@ -210,7 +238,16 @@ export function initFuzzyCurvesChart(canvasId, visualsData, currentSubscale = 'd
         tooltip: {
           backgroundColor: 'rgba(15, 23, 42, 0.92)',
           padding: 10,
-          cornerRadius: 8
+          cornerRadius: 8,
+          callbacks: {
+            label: (context) => {
+              const raw = context.raw;
+              if (raw && raw.term) {
+                return `${raw.term}: μ(${raw.x.toFixed(1)}) = ${raw.y.toFixed(3)}`;
+              }
+              return `${context.dataset.label}: ${Number(context.parsed.y).toFixed(3)}`;
+            }
+          }
         }
       }
     }

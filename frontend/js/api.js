@@ -1,5 +1,11 @@
-// Universal relative API base path: works on localhost, Railway, Docker, and any domain
+// Universal relative API base path: works on localhost, Railway, Docker, Vercel, and any domain
 const API_BASE = '';
+
+export async function fetchHealth() {
+  const res = await fetch(`${API_BASE}/api/health`);
+  if (!res.ok) throw new Error(`Failed to load service health: ${res.statusText}`);
+  return await res.json();
+}
 
 export async function fetchQuestions() {
   const res = await fetch(`${API_BASE}/api/questions`);
@@ -9,7 +15,13 @@ export async function fetchQuestions() {
 
 export async function fetchPersonas() {
   const res = await fetch(`${API_BASE}/api/personas`);
-  if (!res.ok) throw new Error(`Failed to load personas: ${res.statusText}`);
+  if (!res.ok) throw new Error(`Failed to load real test profiles: ${res.statusText}`);
+  return await res.json();
+}
+
+export async function fetchRandomPersona() {
+  const res = await fetch(`${API_BASE}/api/personas/random`);
+  if (!res.ok) throw new Error(`Failed to sample random test case: ${res.statusText}`);
   return await res.json();
 }
 

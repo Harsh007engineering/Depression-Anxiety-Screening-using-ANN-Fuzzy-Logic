@@ -3,7 +3,8 @@
   "version": 2,
   "functions": {
     "api/index.py": {
-      "includeFiles": "{backend/**,frontend/**,public/**}",
+      "includeFiles": "{backend/app/**,backend/training/*.json,frontend/**}",
+      "excludeFiles": "{backend/training/data/**,public/**}",
       "maxDuration": 15
     }
   },

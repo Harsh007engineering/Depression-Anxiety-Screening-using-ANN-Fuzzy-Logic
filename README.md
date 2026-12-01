@@ -3,322 +3,247 @@
 [![Python](https://img.shields.io/badge/Python-3.11+-blue.svg?logo=python&logoColor=white)](https://www.python.org/)
 [![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688.svg?logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![Scikit-Learn](https://img.shields.io/badge/Scikit--Learn-1.3+-F7931E.svg?logo=scikit-learn&logoColor=white)](https://scikit-learn.org/)
-[![Soft Computing](https://img.shields.io/badge/Soft%20Computing-ANN%20%2B%20Mamdani%20FIS-6366f1.svg)]()
-[![Clinical Standard](https://img.shields.io/badge/Psychometrics-DASS--21%20Standard-10b981.svg)]()
-[![Explainable AI](https://img.shields.io/badge/XAI-Rule--Level%20Explainability-ec4899.svg)]()
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED.svg?logo=docker&logoColor=white)]()
+[![Dataset](https://img.shields.io/badge/Dataset-OpenPsychometrics%20DASS--42%20(N%3D34%2C551)-10b981.svg)]()
+[![Explainable AI](https://img.shields.io/badge/XAI-125--Rule%20Mamdani%20FIS-ec4899.svg)]()
+[![Deploy](https://img.shields.io/badge/Deploy-Vercel%20%7C%20Railway%20%7C%20Docker-2496ED.svg)]()
 
-> **Clinical Decision Support System | Soft Computing Capstone Project**  
-> An explainable, evidence-based psychological triage platform combining **Artificial Neural Networks (ANN)** for non-linear latent feature extraction with a **Mamdani Fuzzy Inference System (FIS)** for transparent, rule-grounded clinical risk assessment based on the validated **DASS-21** psychometric inventory.
+> **Explainable Clinical Decision Support System | Real-Data Psychometric Benchmark**  
+> An interpretable mental health triage web application trained on **34,551 validity-checked respondents** from the public **OpenPsychometrics DASS-42** survey dataset, pairing **Multi-Layer Perceptron Neural Networks (ANN)** for 21-to-42 full-scale severity estimation with a **125-rule Mamdani Fuzzy Inference System (FIS)** for smooth, rule-grounded clinical triaging.
 
 ---
 
 ## 📑 Table of Contents
 - [1. Motivation & Problem Formulation](#1-motivation--problem-formulation)
-- [2. System Architecture](#2-system-architecture)
-- [3. Soft Computing Mathematical Formulations](#3-soft-computing-mathematical-formulations)
-  - [Stage 1: Multi-Layer Perceptron (ANN)](#stage-1-multi-layer-perceptron-ann)
-  - [Stage 2: Mamdani Fuzzy Inference System (FIS)](#stage-2-mamdani-fuzzy-inference-system-fis)
-- [4. Psychometric Foundation (DASS-21)](#4-psychometric-foundation-dass-21)
-- [5. Soft Computing Comparative Benchmark](#5-soft-computing-comparative-benchmark)
-- [6. Web Application & UI/UX Features](#6-web-application--uiux-features)
-- [7. Project Directory Structure](#7-project-directory-structure)
-- [8. Installation & Quickstart](#8-installation--quickstart)
-- [9. Docker & Production Cloud Deployment](#9-docker--production-cloud-deployment)
-- [10. REST API Reference (Swagger)](#10-rest-api-reference-swagger)
-- [11. Comprehensive Viva / Defense Guide](#11-comprehensive-viva--defense-guide)
+- [2. Real Dataset & Data Hygiene](#2-real-dataset--data-hygiene)
+- [3. System Architecture](#3-system-architecture)
+- [4. Soft Computing Formulations](#4-soft-computing-formulations)
+- [5. Psychometric Foundation (DASS-21 & DASS-42)](#5-psychometric-foundation-dass-21--dass-42)
+- [6. Unseen Test Results & Comparative Benchmark](#6-unseen-test-results--comparative-benchmark)
+- [7. Web Application & UI/UX Features](#7-web-application--uiux-features)
+- [8. Project Directory Structure](#8-project-directory-structure)
+- [9. Installation & Running Tests](#9-installation--running-tests)
+- [10. Deployment (Vercel, Railway & Docker)](#10-deployment-vercel-railway--docker)
+- [11. REST API Reference](#11-rest-api-reference)
 
 ---
 
 ## 1. Motivation & Problem Formulation
 
-In clinical psychology and psychiatry, self-assessment questionnaires like the **DASS-21 (Depression, Anxiety, and Stress Scale)** capture subjective human affect. These assessments pose fundamental challenges for traditional computing:
-1. **Linguistic Vagueness & Imprecision**: The boundary between feeling "mildly depressed" and "moderately depressed" is continuous and fuzzy. Standard crisp cutoffs create artificial step jumps for patients right on the boundary.
-2. **Non-Linear Symptom Interaction**: Psychological disorders are strongly co-morbid. For instance, severe autonomic physical anxiety compounds sleep loss and depressive dysphoria in complex, non-additive cascades.
-3. **The "Black-Box" Dilemma in Clinical AI**: Deep neural networks can achieve high statistical accuracy, but cannot provide transparent clinical justifications, rendering them untrustworthy for clinical decisions.
+Self-report screening instruments such as **DASS-21** use a concise 21-item form as a proxy for the full **42-item DASS-42** clinical assessment:
+1. **Imprecision of Simple `2 × Sum` Heuristic**: Standard DASS-21 scoring simply doubles each 7-item sum (`raw × 2`). On real human survey responses, individual items carry different psychometric signal and comorbidity information across scales, leading to `2.07–2.30` point errors and boundary misclassifications on Anxiety and Stress.
+2. **Crisp Boundary Cliffs**: DASS severity thresholds contain razor-thin cutoffs (e.g., Anxiety **Mild** spans only points `8–9`). A single rating ambiguity (`±1`) causes hard step jumps between clinical tiers.
+3. **Black-Box AI Opacity**: Pure neural networks cannot provide human-auditable IF-THEN clinical explanations for screening recommendations.
 
 ### The Neuro-Fuzzy Solution
-Our architecture unifies the empirical feature-learning capability of ANNs with the transparent reasoning of Fuzzy Logic:
-- **ANN (Multi-Layer Perceptron)**: Operates on 21 survey responses, learning latent symptom representations with **>98% accuracy** and **0.06 MAE**.
-- **Mamdani Fuzzy Inference System (FIS)**: Employs linguistic variables, a 30-rule clinical knowledge base, and **Centroid Defuzzification** to compute a continuous **Risk Index (0-100%)** alongside **Explainable AI (XAI)** rule justifications.
+- **Stage 1 — Multi-Layer Perceptron (ANN)**: Takes ONLY the **21 DASS-21 screening items** and learns non-linear cross-item mappings onto the **full 42-item DASS-42 ground-truth severity** (`13.2%` average MAE error reduction vs. standard `2×` scaling, and `19.6%` MAE reduction on Anxiety).
+- **Stage 2 — Mamdani Fuzzy Inference System (FIS)**: Fuzzifies all three scales into continuous Lovibond-aligned membership sets, evaluates a complete, strictly monotonic **125-rule (`5 × 5 × 5`)** Mamdani matrix, and computes a smooth **Centroid Risk Index (0–100%)** with **Explainable AI (XAI)** justifications.
 
 ---
 
-## 2. System Architecture
+## 2. Real Dataset & Data Hygiene
+
+Trained and evaluated exclusively on the real **OpenPsychometrics DASS-42 Survey Dataset** ([openpsychometrics.org](https://openpsychometrics.org/_rawdata/DASS_data_21.02.19.zip), collected 2017–2019):
+- **Raw Survey Records**: `39,775` human participants answering all 42 DASS items in randomized order (`1–4` scale, rescaled to standard `0–3`).
+- **Documented Quality Filters Applied** (no synthetic/simulated data):
+  1. Failed fake-word attention/validity checks (`VCL6 == 0 & VCL9 == 0 & VCL12 == 0` — excluded `5,192` invalid responses)
+  2. Survey speeder filter (`testelapse >= 30s` — excluded `39` auto-clickers)
+  3. Valid respondent age (`13 <= age <= 100` — excluded `7` invalid ages)
+- **Clean Validated Dataset**: **`34,551` real respondents**, deterministically stratified split (`random_state=42`):
+  - **Training Set**: `24,185` (70%)
+  - **Validation Set**: `5,183` (15%)
+  - **Held-Out Unseen Test Set**: `5,183` (15%) — used strictly for final metrics, empirical benchmarking, and live demo sampling.
+
+---
+
+## 3. System Architecture
 
 ```
 ┌──────────────────────────────────────────────────────────────────┐
-│                   Modern Interactive Web Frontend                │
-│  • 21-Item DASS-21 Guided Assessment Wizard with Progress Bar   │
-│  • Contextual Lifestyle / Environmental Stressor Slider (0-10)   │
-│  • Dual Light / Dark Theme Toggle (Persistent Preference)        │
-│  • SVG Circular Triage Risk Gauge & Chart.js Radar Profile       │
-│  • Explainable AI (XAI): Active Mamdani Rules & Live Curves      │
+│                   Interactive Web Application                    │
+│  • 21-Item DASS-21 Guided Assessment & Progress Bar              │
+│  • Real Unseen OpenPsychometrics Test Profiles + Random Sampler  │
+│  • Live Ground-Truth Full DASS-42 vs. 21-Item Prediction Card    │
+│  • Dual Light / Dark Theme Toggle (Responsive Mobile & Desktop)  │
+│  • Animated SVG Centroid Risk Gauge & Linear Fuzzy Membership UI │
 └─────────────────────────────────┬────────────────────────────────┘
                                   │ HTTP POST /api/screen
                                   ▼
 ┌──────────────────────────────────────────────────────────────────┐
 │                    FastAPI Asynchronous Backend                  │
-│  • Pydantic Schema Validation with boundary verification         │
-│  • Interactive OpenAPI / Swagger Documentation at `/docs`        │
+│  • Pydantic Schema Validation with boundary checks               │
+│  • Interactive OpenAPI / Swagger Docs at `/docs`                 │
 └───────────────────┬──────────────────────────────┬───────────────┘
                     │                              │
                     ▼                              ▼
      ┌─────────────────────────────┐  ┌────────────────────────────┐
      │ Stage 1: ANN Model (MLP)    │  │ Stage 2: Mamdani FIS Engine│
-     │  - Standardized Inputs      │──┤  - Linguistic Fuzzification│
-     │  - Latent feature weighting │  │  - 30 Clinical Rules Base  │
-     │  - Continuous score output  │  │  - Centroid Defuzzification│
-     │  - Multi-class diagnostic   │  │  - Actionable Care Protocol│
+     │  - StandardScaler inputs    │──┤  - Trapezoidal/Triangular  │
+     │  - Separate 21->64->32 MLPs │  │  - 125-Rule Monotonic Base │
+     │  - Full DASS-42 estimation  │  │  - Centroid Defuzzification│
+     │  - Softmax prob calibration │  │  - Triage Plan & XAI Rules │
      └─────────────────────────────┘  └────────────────────────────┘
 ```
 
 ---
 
-## 3. Soft Computing Mathematical Formulations
+## 4. Soft Computing Formulations
 
-### Stage 1: Multi-Layer Perceptron (ANN)
-The ANN maps discrete survey responses to continuous latent psychological projections:
-- **Input Vector**: $X = [x_1, x_2, \dots, x_{21}] \in \{0, 1, 2, 3\}^{21}$
-- **Z-Score Normalization**: $z_i = \frac{x_i - \mu_i}{\sigma_i}$
-- **Hidden Layer 1**: $h_1 = \text{ReLU}(W_1 z + b_1)$, where $W_1 \in \mathbb{R}^{64 \times 21}$
-- **Hidden Layer 2**: $h_2 = \text{ReLU}(W_2 h_1 + b_2)$, where $W_2 \in \mathbb{R}^{32 \times 64}$
-- **Continuous Score Projection**: $\hat{y} = W_3 h_2 + b_3$, clipped to $[0, 42]$
-- **Multi-Class Classification**: $P(C_k \mid X) = \frac{e^{w_k^T h_2}}{\sum_j e^{w_j^T h_2}}$ with $L_2$ regularization penalty $\alpha = 0.01$.
+### Stage 1: Multi-Layer Perceptron (`MentalHealthANN`)
+- **Input Vector**: $X = [x_1, x_2, \dots, x_{21}] \in \{0, 1, 2, 3\}^{21}$ (official DASS-21 order mapped to DASS-42 via `DASS21_TO_DASS42_ITEMS`).
+- **Z-Score Standardization**: $z_i = \frac{x_i - \mu_i}{\sigma_i}$ fit solely on `X_train`.
+- **Hidden Layers (per subscale)**: `21 -> 64 (ReLU) -> 32 (ReLU) -> 1`, $L_2$ penalty $\alpha = 0.5$, early stopping (`n_iter_no_change = 15`).
+- **Continuous Output & Clinical Staging**: $\hat{y} \in [0, 42]$ estimates the full 14-item DASS-42 score; severity label is mapped cleanly via `score_to_category(round(y_hat))` so displayed scores and badges are 100% consistent, paired with calibrated `MLPClassifier` softmax class probabilities.
 
-### Stage 2: Mamdani Fuzzy Inference System (FIS)
-The FIS converts continuous symptom scores into transparent linguistic risk triage:
-- **Linguistic Variables**:
-  - Inputs: $\text{Depression} \in [0, 42]$, $\text{Anxiety} \in [0, 42]$, $\text{Stress} \in [0, 42]$
-  - Terms: $\{\text{Normal}, \text{Mild}, \text{Moderate}, \text{Severe}, \text{Extremely\_Severe}\}$
-  - Output: $\text{Risk\_Index} \in [0, 100]$, Terms: $\{\text{Minimal}, \text{Mild}, \text{Moderate}, \text{Severe}, \text{Critical}\}$
-- **Membership Curves**:
-  - Triangular: $\mu_{tri}(x; a, b, c) = \max\left(0, \min\left(\frac{x-a}{b-a}, \frac{c-x}{c-b}\right)\right)$
-  - Trapezoidal: $\mu_{trap}(x; a, b, c, d) = \max\left(0, \min\left(\frac{x-a}{b-a}, 1, \frac{d-x}{d-c}\right)\right)$
-- **Mamdani Min T-Norm (Implication)**:
-  $$\alpha_k = \min\big(\mu_{\text{Dep}}(x_1), \mu_{\text{Anx}}(x_2), \mu_{\text{Str}}(x_3)\big)$$
-- **Max T-Conorm (Aggregation)**:
-  $$\mu_{agg}(y) = \max_{k=1}^K \big(\min(\alpha_k, \mu_{\text{Risk}_k}(y))\big)$$
-- **Centroid Defuzzification (Center of Gravity)**:
-  $$z^* = \frac{\int_0^{100} y \cdot \mu_{agg}(y) \, dy}{\int_0^{100} \mu_{agg}(y) \, dy}$$
+### Stage 2: Mamdani Fuzzy Inference System (`MentalHealthFuzzyEngine`)
+- **Inputs**: `Depression`, `Anxiety`, `Stress` $\in [0, 42]$; **Terms**: `Normal, Mild, Moderate, Severe, Extremely_Severe`.
+- **Output**: `Risk_Index` $\in [0, 100]$; **Terms**: `Minimal, Mild, Moderate, Severe, Critical`.
+- **Rule Base**: Complete $5 \times 5 \times 5 = 125$ rule table guaranteeing **0 uncovered states**, **0 discrete rule monotonicity violations**, and **no contradictory Minimal-vs-Critical overlap**.
+- **Inference**: Min T-Norm antecedent evaluation $\rightarrow$ Mamdani clipping $\rightarrow$ Max T-Conorm aggregation $\rightarrow$ 1,001-point numerical **Centroid Defuzzification** ($z^* = \frac{\int y \cdot \mu_{agg}(y)dy}{\int \mu_{agg}(y)dy}$).
 
 ---
 
-## 4. Psychometric Foundation (DASS-21)
+## 5. Psychometric Foundation (DASS-21 & DASS-42)
 
-The DASS-21 is an internationally validated clinical inventory consisting of 21 self-report items (7 Depression, 7 Anxiety, 7 Stress). Multiplied by 2 to align with full DASS-42 clinical cutoffs:
+Clinical cutoff bands from **Lovibond & Lovibond (1995)**:
 
-| Severity Level | Depression (0-42) | Anxiety (0-42) | Stress (0-42) | Clinical Interpretation |
+| Severity Level | Depression (0–42) | Anxiety (0–42) | Stress (0–42) | Clinical Interpretation |
 | :--- | :--- | :--- | :--- | :--- |
-| **Normal** | 0 – 9 | 0 – 7 | 0 – 14 | Adaptive psychological functioning |
+| **Normal** | 0 – 9 | 0 – 7 | 0 – 14 | Adaptive psychological baseline |
 | **Mild** | 10 – 13 | 8 – 9 | 15 – 18 | Low-grade dysphoria / nervousness |
-| **Moderate** | 14 – 20 | 10 – 14 | 19 – 25 | Noticeable distress; counseling suggested |
-| **Severe** | 21 – 27 | 15 – 19 | 26 – 33 | Severe vegetative / autonomic panic state |
-| **Extremely Severe**| 28+ | 20+ | 34+ | Acute clinical distress; urgent triage |
+| **Moderate** | 14 – 20 | 10 – 14 | 19 – 25 | Noticeable distress; consultation advised |
+| **Severe** | 21 – 27 | 15 – 19 | 26 – 33 | Prominent vegetative / autonomic strain |
+| **Extremely Severe** | 28+ | 20+ | 34+ | Acute clinical distress; urgent priority |
 
 ---
 
-## 5. Soft Computing Comparative Benchmark
+## 6. Unseen Test Results & Comparative Benchmark
 
-A rigorous comparative evaluation conducted on **1,000 test cases** under **15% random noise** (simulating respondent rating hesitation):
+All metrics below are measured directly on the **held-out `5,183` unseen OpenPsychometrics participants** (predicting full 14-item DASS-42 ground truth strictly from the 21 DASS-21 input items):
 
-| Evaluation Dimension | Pure ANN | Pure FIS | Hybrid Neuro-Fuzzy (Our System) | Superiority |
+### A. Stage 1 ANN vs. Standard `2 × DASS-21` Formula Baseline (`N = 5,183` Test Set)
+
+| Subscale | Naive `2×` MAE | ANN MAE | MAE Error Reduction | ANN $R^2$ | Naive `2×` Acc | ANN Acc (Weighted F1) |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| **Depression** | 1.65 pts | **1.63 pts** | -0.7% | **0.9692** | 82.10% | **82.35%** (0.8245) |
+| **Anxiety** | 2.30 pts | **1.85 pts** | **-19.6%** | **0.9428** | 73.05% | **76.31%** (0.7652) |
+| **Stress** | 2.27 pts | **1.92 pts** | **-15.6%** | **0.9434** | 72.89% | **75.77%** (0.7595) |
+
+### B. Soft Computing Paradigm Comparison (`backend/training/benchmark.py`)
+
+| Evaluation Dimension | Pure ANN | Pure FIS (`2×` Unweighted) | Hybrid Neuro-Fuzzy (Ours) | Winner |
 | :--- | :--- | :--- | :--- | :--- |
-| **Interpretability & XAI** | Low (Black-box weight matrices) | High (Mamdani IF-THEN rules) | **Optimal (Fuzzy Rules + Latent Confidence)** | **Hybrid** |
-| **Pattern Recognition** | High (Learns non-linear weights) | None (Requires manual sum) | **High (End-to-end representation)** | **Hybrid** |
-| **Noise Tolerance** | 87.4% boundary stability | 78.4% (Step discontinuities) | **86.0% (Smooth fuzzy membership transitions)** | **Hybrid** |
-| **Inference Latency** | 0.94 ms | 0.17 ms | **1.19 ms (Fully Real-time)** | **Real-time** |
-| **Clinical Justification**| Discrete class integer [0-4] | Active rules (Avg 1.5) | **Defuzzified Centroid Risk (0-100%) + Fired Rules** | **Hybrid** |
-
-### ANN Model Test Metrics (900 Unseen Samples)
-- **Depression**: 99.11% Accuracy | 0.9911 Weighted F1 | 0.06 MAE
-- **Anxiety**: 98.89% Accuracy | 0.9890 Weighted F1 | 0.07 MAE
-- **Stress**: 97.33% Accuracy | 0.9734 Weighted F1 | 0.06 MAE
+| **DASS-42 Score Error (Mean MAE)** | **1.80 pts** (vs 2.07 `2×`) | 2.07 pts (`2×` sum) | **1.80 pts (-13.2% error)** | **Pure ANN & Hybrid** |
+| **Severity Class Accuracy (Mean)** | 78.1% (vs 76.0% `2×`) | 76.0% | **78.1% + Continuous Risk %** | **Hybrid Neuro-Fuzzy** |
+| **15% Answer Noise Stability** | 85.9% (Crisp cutoffs) | 85.7% (Crisp `2×`: 86.3%) | **87.4% (Smooth FIS)** | **Hybrid Neuro-Fuzzy** |
+| **Average Single-Patient Latency** | 0.89 ms | **0.22 ms** | **1.12 ms (Real-time)** | Pure FIS / Real-time Hybrid |
+| **Clinical Explainability (XAI)** | Low (Black-box weights) | High (Avg 1.6 rules) | **Optimal (Avg 2.1 rules + Centroid)** | **Hybrid Neuro-Fuzzy** |
 
 ---
 
-## 6. Web Application & UI/UX Features
+## 7. Web Application & UI/UX Features
 
-1. **Light & Dark Theme Toggle**:
-   - Seamless switching between deep slate dark mode and clean clinical white light mode.
-   - Saves preference in `localStorage` and respects system `prefers-color-scheme`.
-   - Charts dynamically adapt gridlines, labels, and ticks for optimal contrast.
-2. **Interactive Guided Questionnaire**:
-   - 21 items divided into All, Depression, Anxiety, and Stress tabs.
-   - 4-point Likert buttons (*Never, Sometimes, Often, Almost Always*).
-   - Real-time progress bar: `21 / 21 Answered (100%)`.
-3. **Contextual Environmental Stressor Slider**:
-   - Accounts for exams, workload, and acute external strain ($0.0 - 10.0$).
-4. **Animated Circular SVG Speedometer Gauge**:
-   - Displays defuzzified Risk Index ($0-100\%$) with dynamic SVG circular stroke sweep and color coding:
-     - 🟢 *Minimal Risk* ($<25\%$)
-     - 🔵 *Mild Vulnerability* ($25-44\%$)
-     - 🟡 *Moderate Concern* ($45-67\%$)
-     - 🟠 *High Risk / Severe* ($68-84\%$)
-     - 🔴 *Critical Priority* ($\ge 85\%$)
-5. **Chart.js Psychological Radar Profile**:
-   - Real-time spider chart comparing Depression vs. Anxiety vs. Stress against clinical threshold baselines.
-6. **Fuzzy Membership Functions with Live Patient Marker**:
-   - Interactive visualizer displaying triangular and trapezoidal term curves.
-   - Includes **a dynamic score pin** highlighting where the patient's score lands on the fuzzy membership curves.
-7. **Explainable AI (XAI) Rule Feed**:
-   - Displays exact Mamdani rules triggered with their firing weights ($\alpha_k$).
-8. **Clinically Calibrated Personas**:
-   - Single-click simulations mapping to distinct clinical triage tiers:
-     - **Alex**: Resilient Baseline $\rightarrow$ 🟢 Minimal Risk (10.2%)
-     - **Jordan**: Exam Tension & Anxiety $\rightarrow$ 🟡 Moderate Concern (51.6%)
-     - **Taylor**: Severe Clinical Depression $\rightarrow$ 🟠 High Risk / Severe (74.2%)
-     - **Morgan**: Acute Psychiatric Crisis $\rightarrow$ 🔴 Critical Priority (92.2%)
-9. **Printable Summary Report**:
-   - Instant print-ready diagnostic intake sheet for clinicians and health centers.
+1. **Real Unseen Test-Set Cases + Live Random Sampler**:
+   - Inspect 4 real stratified unseen participants from the OpenPsychometrics test set OR click **Load Random Real Patient** (`GET /api/personas/random`) to test any of 200 stratified unseen humans.
+   - Displays a **Ground-Truth Full DASS-42 vs. 21-Item ANN Prediction** verification card alongside every dataset respondent.
+2. **Guided 21-Item Questionnaire & Responsive Design**:
+   - Mobile-first breakpoints (320px–1300px), horizontal swipe tabs on narrow screens, 2×2 Likert touch targets, and Light/Dark theme persistence.
+3. **Interactive Visualizers**:
+   - Animated SVG Centroid Risk Gauge, Chart.js Psychological Radar Profile, and linear numeric Fuzzy Membership Curve charts with vertical patient score markers.
+4. **Explainable AI (XAI) Feed & Print Sheet**:
+   - Shows exact triggered Mamdani IF-THEN clinical rules with firing weights $\alpha_k$, tailored recommendations, and print-friendly clinical intake formatting.
 
 ---
 
-## 7. Project Directory Structure
+## 8. Project Directory Structure
 
-```
-mental-health-screening/
-├── Dockerfile                         # Multi-stage production container
-├── docker-compose.yml                 # One-command container orchestration
-├── Procfile                           # Cloud platform deployment (Render/Railway)
-├── .gitignore                         # Git exclusion rules
-├── README.md                          # Comprehensive documentation
-│
+```text
+Depression-Anxiety-Screening-using-ANN-Fuzzy-Logic/
+├── api/
+│   └── index.py                             # Vercel ASGI serverless wrapper
 ├── backend/
 │   ├── app/
-│   │   ├── api/
-│   │   │   └── routes.py              # REST API route handlers
+│   │   ├── api/routes.py                    # REST handlers (/screen, /personas/random, /health)
 │   │   ├── core/
-│   │   │   ├── config.py              # Path configurations
-│   │   │   ├── constants.py           # DASS-21 items & clinical cutoffs
-│   │   │   └── schemas.py             # Pydantic request/response schemas
+│   │   │   ├── config.py                    # Centralized filesystem paths
+│   │   │   ├── constants.py                 # Official DASS-21 items, DASS-42 map, & cutoffs
+│   │   │   └── schemas.py                   # Pydantic input/output validation schemas
 │   │   ├── models/
-│   │   │   ├── ann_model.py           # Multi-Layer Perceptron neural network
-│   │   │   ├── fuzzy_engine.py        # Mamdani FIS, 30 rules, and Centroid defuzzifier
-│   │   │   ├── hybrid_pipeline.py     # Neuro-Fuzzy integration pipeline
+│   │   │   ├── ann_model.py                 # MLP Regressors & Calibrated Probability Heads
+│   │   │   ├── fuzzy_engine.py              # 125-Rule Monotonic Mamdani FIS Engine
+│   │   │   ├── hybrid_pipeline.py           # End-to-end ANN -> FIS Pipeline
 │   │   │   └── saved/
-│   │   │       └── mental_health_ann.joblib # Calibrated model weights
-│   │   └── main.py                    # FastAPI application & static mount
+│   │   │       ├── mental_health_ann.joblib # Trained weights & StandardScaler
+│   │   │       └── real_test_samples.json   # 4 featured + 200 stratified unseen test cases
+│   │   └── main.py                          # FastAPI application entrypoint
 │   ├── training/
-│   │   ├── dataset_loader.py          # DASS-21 psychometric dataset generator
-│   │   ├── train_ann.py               # ANN training script
-│   │   ├── benchmark.py               # Comparative soft computing study
-│   │   ├── benchmark_results.json     # Benchmark evaluation metrics
-│   │   └── training_summary.json      # Training metrics summary
-│   ├── requirements.txt               # Backend dependencies
-│   ├── test_server.py                 # Automated server integration test
-│   ├── test_all_features.py           # Comprehensive 9-point live test suite
-│   └── run_server.py                  # One-click web server runner
-│
-└── frontend/
-    ├── index.html                     # Responsive web dashboard UI
-    ├── css/
-    │   └── styles.css                 # Dual-theme glassmorphism styling
-    └── js/
-        ├── api.js                     # REST API client
-        ├── charts.js                  # Chart.js radar & fuzzy curves visualizers
-        └── wizard.js                  # Questionnaire controller & persona logic
+│   │   ├── data/
+│   │   │   └── dass42_openpsychometrics_clean.csv.gz # Cleaned OpenPsychometrics data (N=34,551)
+│   │   ├── dataset_loader.py                # OpenPsychometrics loader & quality cleaner
+│   │   ├── train_ann.py                     # 70/15/15 stratified training & test evaluation
+│   │   ├── benchmark.py                     # Reproducible empirical benchmark script
+│   │   ├── benchmark_results.json           # Generated empirical benchmark output
+│   │   └── training_summary.json            # Generated training/test metrics summary
+│   ├── requirements.txt
+│   ├── run_server.py                        # Local web server launcher
+│   ├── test_all_features.py                 # 9-point end-to-end API & UI test suite
+│   └── test_server.py                       # Automated live server integration test
+├── frontend/                                # Source HTML, CSS, ES6 JS assets
+├── public/                                  # Mirrored static CDN assets for Vercel
+├── Dockerfile                               # Multi-stage Docker image
+├── docker-compose.yml                       # Local container orchestration
+├── railway.json / Procfile                  # Railway / PaaS deployment configs
+├── requirements.txt                         # Lean runtime dependencies for Vercel
+└── vercel.json                              # Vercel serverless & edge CDN routing config
 ```
 
 ---
 
-## 8. Installation & Quickstart
+## 9. Installation & Running Tests
 
-### Prerequisites
-- Python 3.10 or higher
-- Git
-
-### 1. Clone the Repository
 ```bash
 git clone https://github.com/Harsh007engineering/Depression-Anxiety-Screening-using-ANN-Fuzzy-Logic.git
 cd Depression-Anxiety-Screening-using-ANN-Fuzzy-Logic
-```
-
-### 2. Install Dependencies
-```bash
 pip install -r backend/requirements.txt
-```
 
-### 3. Launch the Application
-```bash
+# Launch web server (http://localhost:8000)
 python backend/run_server.py
 ```
 
-### 4. Access the Interfaces
-- **Web Dashboard**: [http://localhost:8000](http://localhost:8000)
-- **Interactive Swagger API Docs**: [http://localhost:8000/docs](http://localhost:8000/docs)
-
-### 5. Run Automated Tests
+### Retrain on Real Data & Run Benchmark / Tests:
 ```bash
+python backend/training/train_ann.py
+python backend/training/benchmark.py
+python backend/test_server.py
+# With server running on port 8000:
 python backend/test_all_features.py
 ```
 
 ---
 
-## 9. Docker & Production Cloud Deployment
+## 10. Deployment (Vercel, Railway & Docker)
 
-### Option A: Run with Docker Compose
-```bash
-docker compose up --build
-```
-Access the application at `http://localhost:8000`.
-
-### Option B: Deploy to Render / Railway / Fly.io
-1. Push this repository to your GitHub.
-2. In **Render** or **Railway**, create a new **Web Service** pointing to your repository.
-3. Configure settings:
-   - **Environment**: Python 3
-   - **Build Command**: `pip install -r backend/requirements.txt`
-   - **Start Command**: `cd backend && uvicorn app.main:app --host 0.0.0.0 --port $PORT`
-4. The service will automatically build and deploy with full HTTPS.
+- **Vercel**: Connected directly via `vercel.json`, `api/index.py`, lean root `requirements.txt`, and `public/` CDN static assets. Zero environment variables required.
+- **Railway / Docker**:
+  ```bash
+  docker compose up --build
+  ```
 
 ---
 
-## 10. REST API Reference (Swagger)
+## 11. REST API Reference
 
-FastAPI automatically provides interactive Swagger documentation at `http://localhost:8000/docs`:
+Swagger UI is available at `/docs`:
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
-| `GET` | `/api/health` | Service health status & model verification |
-| `GET` | `/api/questions` | Standard 21 DASS items with subscale mappings |
-| `POST` | `/api/screen` | Execute Neuro-Fuzzy screening on 21 responses |
-| `GET` | `/api/fuzzy-visuals`| Coordinates for plotting fuzzy membership curves $\mu(x)$ |
-| `GET` | `/api/benchmark` | Soft Computing comparative study metrics |
-| `GET` | `/api/personas` | Pre-configured demo profiles for live presentations |
+| `GET` | `/api/health` | Service status, dataset counts, & verified test metrics |
+| `GET` | `/api/questions` | Standardized 21 DASS-21 items |
+| `POST` | `/api/screen` | Execute Neuro-Fuzzy screening on 21 item scores |
+| `GET` | `/api/personas` | 4 real unseen OpenPsychometrics test-set clinical profiles |
+| `GET` | `/api/personas/random` | Sample a random unseen respondent from the 200-case test pool |
+| `GET` | `/api/fuzzy-visuals` | Fuzzy membership curves across `[0, 42]` & `[0, 100]` |
+| `GET` | `/api/benchmark` | Empirical comparative study metrics (`N = 5,183` test set) |
 
 ---
 
-## 11. Comprehensive Viva / Defense Guide
-
-When defending this project during an academic viva or evaluation, refer to these key points:
-
-### 1. Why use a Hybrid Neuro-Fuzzy System instead of Pure Deep Learning?
-- **Explainability**: In healthcare, clinicians cannot trust black-box neural networks. While ANNs excel at finding latent non-linear correlations across questionnaire items, they cannot explain *why* a decision was reached.
-- **Rule Transparency**: The Mamdani FIS provides explicit IF-THEN rules (e.g., *"IF Depression is Severe AND Anxiety is Moderate THEN Triage Tier is Severe"*).
-
-### 2. Why not use Pure Fuzzy Logic without an ANN?
-- **Manual Parameter Tuning**: Pure fuzzy inference requires an expert to manually tune every membership curve and weight for 21 separate inputs ($3^{21}$ rules would cause combinatorial explosion).
-- **Latent Feature Learning**: The ANN condenses the 21 questions into calibrated continuous subscale projections, learning item-specific severity weights directly from psychometric data.
-
-### 3. How does Centroid Defuzzification work?
-- Centroid defuzzification computes the Center of Gravity of the aggregated output fuzzy set:  
-  $$z^* = \frac{\int_0^{100} y \cdot \mu_{agg}(y) \, dy}{\int_0^{100} \mu_{agg}(y) \, dy}$$
-- Unlike maximum-membership or mean-of-maxima methods, the Centroid method guarantees **continuous, smooth risk index transitions** ($0.0\% - 100.0\%$) without discrete jumps.
-
-### 4. What is the difference between Mamdani and Sugeno FIS?
-- **Mamdani**: Output consequents are fuzzy sets (e.g., *Minimal, Mild, Severe*). It provides superior human interpretability, which is vital for medical applications.
-- **Sugeno (TSK)**: Output consequents are linear mathematical functions of inputs ($y = c_0 + c_1 x_1 + \dots$). It is computationally compact but lacks linguistic explainability.
-
-### 5. How to conduct the live viva demo:
-1. Open the web UI at `http://localhost:8000`.
-2. Click **Jordan (Exam Tension & Anxiety)**: Show the evaluator how the gauge lands at **51.6% (Moderate Concern)**.
-3. Scroll down to **Explainable AI (XAI)**: Point out the exact rule fired and its degree of fulfillment ($\alpha = 0.50$).
-4. Click **Taylor (Severe Depression)**: Show the gauge rise to **74.2% (High Risk / Severe)** and point out the psychological radar profile shifting heavily toward Depression.
-5. Click **View Comparative Study**: Walk the evaluator through the **Pure ANN vs Pure FIS vs Hybrid** table to prove academic rigor.
-
----
-
-## 👥 Authors
-- **Harsh** ([@Harsh007engineering](https://github.com/Harsh007engineering))
-- Soft Computing Course Project
+> ⚠️ **Clinical Disclaimer**: NeuroFuzzy Screen is an academic soft-computing decision-support prototype trained on anonymized survey data from OpenPsychometrics. It is not a medical device and does not provide formal clinical diagnoses.

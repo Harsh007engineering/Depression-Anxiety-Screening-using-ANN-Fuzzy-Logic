@@ -32,8 +32,8 @@
       <div class="nav-actions">
         <div class="status-pill">
           <span class="status-dot"></span>
-          <span class="status-text-desktop">Pipeline Active • 98.9% Accuracy</span>
-          <span class="status-text-mobile">Live</span>
+          <span class="status-text-desktop" id="statusPillText">OpenPsychometrics DASS-42 Model</span>
+          <span class="status-text-mobile">Real Data</span>
         </div>
 
         <!-- Light / Dark Theme Toggle Button -->
@@ -97,13 +97,25 @@
       </div>
     </section>
 
-    <!-- Clinical Demo Personas Section -->
+    <!-- Real OpenPsychometrics Test Profiles Section -->
     <section class="persona-section">
-      <div class="section-label">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
-        </svg>
-        <span>Simulated Patient Archetypes (Click to test live response):</span>
+      <div class="persona-header-bar">
+        <div class="section-label" style="margin-bottom:0;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+          </svg>
+          <span>Real Unseen Test-Set Cases (OpenPsychometrics DASS-42):</span>
+        </div>
+        <button type="button" id="randomCaseBtn" class="random-case-btn" title="Sample a random unseen participant from held-out test set">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span>Load Random Real Patient</span>
+        </button>
       </div>
       <div class="persona-grid" id="personaGrid">
         <!-- Injected via wizard.js -->
@@ -161,15 +173,15 @@
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
               </svg>
-              Contextual Environmental / Lifestyle Strain:
+              Optional Contextual Stress Sensitivity (FIS Heuristic Override):
             </span>
             <span class="slider-numeric-val" id="stressSliderVal">0.0</span>
           </div>
           <input type="range" class="custom-range" id="stressSlider" min="0" max="10" step="0.5" value="0">
           <div class="slider-ticks">
-            <span>0.0 (Minimal Strain)</span>
-            <span>5.0 (Moderate Workload)</span>
-            <span>10.0 (Acute Crisis)</span>
+            <span>0.0 (Pure Dataset Mode)</span>
+            <span>5.0 (+10 FIS Stress)</span>
+            <span>10.0 (+20 FIS Stress)</span>
           </div>
         </div>
 
@@ -239,6 +251,18 @@
             <div class="subscale-box-score" id="strScoreVal">0/42</div>
             <span class="subscale-box-tag" id="strLabelTag" style="background:var(--color-normal-bg); color:var(--color-normal);">Normal</span>
           </div>
+        </div>
+
+        <!-- Optional Contextual Stress Adjustment Notice -->
+        <div id="contextualStressNote" class="context-stress-note" style="display:none;"></div>
+
+        <!-- Ground-Truth Dataset Verification Banner (shown for real test-set cases) -->
+        <div id="groundTruthBox" class="ground-truth-card" style="display:none;">
+          <div class="gt-header">
+            <span class="gt-badge">Unseen Real Dataset Validation</span>
+            <span id="gtMetaText" class="gt-meta"></span>
+          </div>
+          <div id="gtComparisonText" class="gt-body"></div>
         </div>
 
         <!-- Chart.js Psychological Profile Radar -->
@@ -315,6 +339,10 @@
         <canvas id="fuzzyCanvas"></canvas>
       </div>
     </section>
+
+    <footer class="disclaimer-footer">
+      <strong>Data Provenance & Clinical Disclaimer:</strong> Neural models are trained and evaluated on 34,551 validity-checked respondents from the public <a href="https://openpsychometrics.org/" target="_blank" rel="noopener">OpenPsychometrics DASS-42</a> dataset. This software is a screening decision-support and soft-computing demonstration prototype and is <strong>not</strong> a substitute for formal medical or psychiatric diagnosis.
+    </footer>
   </div>
 
   <!-- Comparative Benchmark Modal Window -->
@@ -323,14 +351,14 @@
       <button type="button" class="modal-close-btn" id="closeBenchmarkBtn">&times;</button>
       <div style="display:flex; align-items:center; gap:0.6rem; margin-bottom:0.4rem;">
         <span style="background:var(--primary-glow); color:var(--primary-light); padding:0.2rem 0.6rem; border-radius:6px; font-size:0.75rem; font-weight:800; text-transform:uppercase;">
-          Academic Benchmark
+          Empirical Benchmark
         </span>
       </div>
       <h2 style="font-size:1.4rem; font-weight:800; letter-spacing:-0.02em; margin-bottom:0.4rem;">
         Comparative Soft Computing Study
       </h2>
-      <p style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.5;">
-        Empirical evaluation comparing <strong>Pure ANN</strong> vs. <strong>Pure Fuzzy Logic (FIS)</strong> vs. our <strong>Hybrid Neuro-Fuzzy System</strong> across 1,000 test cases with 15% random noise.
+      <p id="benchmarkModalDesc" style="font-size:0.85rem; color:var(--text-muted); margin-bottom:1.5rem; line-height:1.5;">
+        Loading empirical benchmark results from held-out OpenPsychometrics test respondents...
       </p>
 
       <div class="benchmark-table-wrapper">
@@ -339,7 +367,7 @@
             <tr>
               <th>Evaluation Dimension</th>
               <th>Pure ANN</th>
-              <th>Pure FIS</th>
+              <th>Pure FIS (2x)</th>
               <th>Hybrid Neuro-Fuzzy</th>
               <th>Superiority</th>
             </tr>
@@ -350,8 +378,8 @@
         </table>
       </div>
 
-      <div style="margin-top:1.5rem; background:var(--surface-inner); border:1px solid var(--border-active); border-radius:12px; padding:1.15rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
-        <strong style="color:var(--primary-light);">Summary of Findings:</strong> While pure ANNs provide high empirical feature weighting, their black-box nature prevents diagnostic explainability. Conversely, pure FIS provides rule transparency but lacks end-to-end question weighting. The <strong>Hybrid Neuro-Fuzzy System</strong> achieves the optimal clinical synergy: 86.0% boundary noise stability, real-time 1.19 ms latency, and comprehensive IF-THEN clinical rule justifications.
+      <div id="benchmarkModalSummary" style="margin-top:1.5rem; background:var(--surface-inner); border:1px solid var(--border-active); border-radius:12px; padding:1.15rem; font-size:0.82rem; color:var(--text-muted); line-height:1.6;">
+        Loading benchmark summary...
       </div>
     </div>
   </div>
